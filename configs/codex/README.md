@@ -1,0 +1,1 @@
+Codex demo: global `~/.agents/skills/ui-ux-pro-max`, project `<project>/.agents/skills/ui-ux-pro-max` theo template Codex của upstream. Không sửa config.toml. Không đọc CODEX_HOME vì demo dùng đường dẫn .agents chuẩn; kiểm tra skill trùng trong ~/.codex/skills trước khi cài thật.

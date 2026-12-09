@@ -1,0 +1,13 @@
+{
+  "version": "0.1.0",
+  "skills": [{
+    "id": "ui-ux-pro-max",
+    "agents": ["codex"],
+    "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "commit": "9ea32acb021f2a8cc1389cc941f9219c75d16e8e",
+    "archive_sha256": "9ca2f033380f14602aceeefd27694b92219ddb9b9e71fde7db39d8b805ab2770",
+    "source_path": ".claude/skills/ui-ux-pro-max",
+    "license": "MIT",
+    "verified_on": "2026-12-10"
+  }]
+}
