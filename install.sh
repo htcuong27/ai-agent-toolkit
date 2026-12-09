@@ -1,4 +1,4 @@
 #!/bin/bash
 set -euo pipefail
 ROOT="$(cd -- "$(dirname -- "$0")" && pwd)"
-exec "$ROOT/scripts/install-skill.sh" "$@"
+exec "$ROOT/scripts/install-command.sh" "$@"

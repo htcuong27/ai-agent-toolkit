@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Project-first command for the toolkit's reviewed skill catalog."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Cài skill Codex cho project hiện tại; mặc định dry-run.')
+    commands = parser.add_subparsers(dest='command', required=True)
+    commands.add_parser('list', help='Liệt kê skill có thể cài')
+    for action in ('install', 'uninstall'):
+        command = commands.add_parser(action, help=('Cài' if action == 'install' else 'Gỡ') + ' skill')
+        command.add_argument('skill', help='ID từ cagent list')
+        command.add_argument('--global', dest='global_scope', action='store_true', help='Dùng cho mọi project')
+        command.add_argument('--apply', action='store_true', help='Thực hiện sau khi xác nhận')
+    args = parser.parse_args()
+    catalog = json.loads((ROOT / 'catalog/skills.json').read_text())
+    if args.command == 'list':
+        for skill in catalog['skills']:
+            print(f"{skill['id']}  |  {', '.join(skill['agents'])}  |  {skill['repository']}")
+        return 0
+    if args.skill != 'ui-ux-pro-max':
+        parser.error('Skill chưa hỗ trợ. Xem cagent list.')
+    command = [sys.executable, str(ROOT / 'scripts/skill.py'), args.command, '--scope',
+               'global' if args.global_scope else 'project']
+    if not args.global_scope:
+        command += ['--project', str(Path.cwd())]
+    if args.apply:
+        command.append('--apply')
+    return subprocess.call(command)
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (OSError, ValueError) as exc:
+        print('Lỗi: ' + str(exc), file=sys.stderr)
+        sys.exit(1)

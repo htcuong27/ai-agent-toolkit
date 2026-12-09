@@ -1,33 +1,48 @@
 # ai-agent-toolkit · v0.1.0
 
-Demo quản lý skill trong private repository `htcuong27/ai-agent-toolkit`. Chưa cài global, chưa sao chép sang `~/Developer/ai-agent-toolkit`.
+Demo quản lý skill trong private repository `htcuong27/ai-agent-toolkit`. Chưa cài skill global. Trên máy phát triển, toolkit nằm tại `~/Developer/ai-agent-toolkit`; lệnh `cagent` được đăng ký trong `~/.local/bin`.
 
 ## Phạm vi
 
 Chỉ **UI UX Pro Max → Codex**. `configs/claude` và `configs/gemini` là chỗ giữ tài liệu, chưa hỗ trợ cài. Cần macOS, Bash và Python 3.9+ (`python3 --version`); cài thật cần HTTPS tới GitHub. Không cần npm, npx hoặc thư viện Python ngoài.
 
-## Chạy demo
+## Clone và cài lệnh một lần
 
-Mở Terminal, `cd` vào thư mục chứa README này:
+Repo private: cần tài khoản GitHub có quyền truy cập và đã đăng nhập Git/GitHub CLI.
 
 ```bash
+git clone https://github.com/htcuong27/ai-agent-toolkit.git ~/Developer/ai-agent-toolkit
+cd ~/Developer/ai-agent-toolkit
 ./install.sh
 ```
 
-Menu chọn `1` global hoặc `2` project (mặc định). Chọn project rồi nhập đường dẫn project có sẵn. Lệnh chỉ in kế hoạch; không tải hay sửa file.
+Gõ `INSTALL` để xác nhận. Lệnh tạo `~/.local/bin/cagent` trỏ vào thư mục clone; nếu cần, thêm PATH vào cuối `~/.zshrc`, giữ nguyên cấu hình cũ. Mở Terminal mới hoặc chạy:
 
 ```bash
-# Xem kế hoạch global — không cài
-./install.sh --scope global
-# Xem kế hoạch project
-./install.sh --scope project --project /absolute/path/to/project
-# Cài khi bạn đã review: vẫn phải gõ INSTALL
-./install.sh --scope project --project /absolute/path/to/project --apply
-# Xem kế hoạch gỡ; thêm --apply và gõ UNINSTALL để gỡ thật
-./scripts/uninstall-skill.sh --scope project --project /absolute/path/to/project
+export PATH="$HOME/.local/bin:$PATH"
+cagent list
 ```
 
-Global dùng `~/.agents/skills/ui-ux-pro-max`; project dùng `<project>/.agents/skills/ui-ux-pro-max`, theo template Codex chính thức ở commit đã khóa. Kiểm tra trùng skill trong `~/.codex/skills` và cấu hình sẵn có trước khi cài global. Mở phiên Codex mới và kiểm tra skill được nhận sau khi cài. Demo chưa xác minh việc Codex tự nạp skill trên phiên thật.
+Xem trước thiết lập: `./install.sh --dry-run`. Chạy lại an toàn nếu symlink đã trỏ đúng clone; từ chối ghi đè lệnh khác. Giữ nguyên thư mục clone vì `cagent` trỏ vào đây. `install.sh` chỉ đăng ký lệnh, không cài skill.
+
+## Dùng trong project
+
+```bash
+cd /đường/dẫn/project
+cagent list
+cagent install ui-ux-pro-max            # xem trước
+cagent install ui-ux-pro-max --apply    # gõ INSTALL để cài thật
+cagent uninstall ui-ux-pro-max          # xem trước gỡ
+cagent uninstall ui-ux-pro-max --apply  # gõ UNINSTALL để gỡ
+```
+
+Project đích là **thư mục hiện tại**, không tự tìm gốc Git. Thêm `--global` khi muốn cài/gỡ skill cho mọi project. `cagent list` đọc catalog local, không cần mạng; hiện có UI UX Pro Max cho Codex.
+
+Skill global dùng `~/.agents/skills/ui-ux-pro-max`, project dùng `<project>/.agents/skills/ui-ux-pro-max`. Kiểm tra skill trùng trong `~/.codex/skills` trước khi cài global. Sau khi cài, mở phiên Codex mới; chưa kiểm tra Codex tự nạp skill trong phiên thật.
+
+Các script cũ `scripts/install-skill.sh` và `scripts/uninstall-skill.sh` vẫn giữ menu global/project và mặc định dry-run. Thay đổi tương thích: `install.sh --scope ...` cũ chuyển thành `scripts/install-skill.sh --scope ...` hoặc dùng `cagent`.
+
+Gỡ riêng lệnh: kiểm tra `ls -l ~/.local/bin/cagent`, sau đó `unlink ~/.local/bin/cagent` nếu đúng symlink toolkit. Có thể xóa hai dòng chú thích/PATH do toolkit thêm vào `~/.zshrc` nếu không cần. Các skill đã cài vẫn được giữ.
 
 ## Nguồn và kiểm tra
 
@@ -44,24 +59,11 @@ Không ghi đè đích đã tồn tại. Từ chối đích symlink. Ghi manifes
 
 Manifest là dấu sở hữu cục bộ, không phải chữ ký chống kẻ có quyền ghi cùng tài khoản. Không chạy đồng thời với tiến trình sửa thư mục đích. Lỗi tải/hash không cài skill; lỗi sau bước tạo staging có thể để lại thư mục cha rỗng.
 
-## Chuyển sang local target sau review
-
-Chỉ khi bạn quyết định dùng:
-
-```bash
-mkdir -p ~/Developer
-# Chạy từ thư mục cha chứa demo; đích phải chưa tồn tại
- test ! -e ~/Developer/ai-agent-toolkit && cp -R ai-agent-toolkit ~/Developer/ai-agent-toolkit
-cd ~/Developer/ai-agent-toolkit
-./install.sh --scope global
-```
-
-Lệnh cuối vẫn dry-run. Repository GitHub được giữ private; không chứa token hoặc đường dẫn cá nhân trong catalog. License upstream được giữ khi cài; chưa chọn license cho toolkit riêng.
-
 ## Kiểm tra
 
 ```bash
-bash -n install.sh scripts/install-skill.sh scripts/uninstall-skill.sh
+bash -n install.sh scripts/*.sh
+python3 scripts/check-command.py
 python3 scripts/check-demo.py
 ```
 
