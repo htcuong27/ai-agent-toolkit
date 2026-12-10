@@ -15,7 +15,8 @@
       "kind": "skill",
       "install_mode": "snapshot",
       "docs": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill#readme",
-      "notice": "Chỉ copy skill và dữ liệu. Không chạy script upstream khi cài."
+      "notice": "Chỉ copy skill và dữ liệu. Không chạy script upstream khi cài.",
+      "description": "Giúp agent chọn phong cách UI, màu sắc, font và bố cục; cài skill cùng dữ liệu tra cứu thiết kế."
     },
     {
       "id": "impeccable",
@@ -31,7 +32,8 @@
       "license": "Apache-2.0",
       "verified_on": "2026-12-10",
       "docs": "https://github.com/pbakaus/impeccable#readme",
-      "notice": "Chỉ copy skill Codex; không cài hook hoặc subagent. Khi dùng, launcher có thể tải/chạy engine và skill có thể gọi dịch vụ upstream. Cài snapshot chưa xác minh engine hoặc telemetry lúc sử dụng."
+      "notice": "Chỉ copy skill Codex; không cài hook hoặc subagent. Khi dùng, launcher có thể tải/chạy engine và skill có thể gọi dịch vụ upstream. Cài snapshot chưa xác minh engine hoặc telemetry lúc sử dụng.",
+      "description": "Giúp agent đánh giá và tinh chỉnh typography, màu sắc, bố cục; cài skill cùng tài liệu và launcher kiểm tra UI."
     },
     {
       "id": "hallmark",
@@ -47,7 +49,8 @@
       "license": "MIT",
       "verified_on": "2026-12-10",
       "docs": "https://github.com/Nutlope/hallmark#readme",
-      "notice": "Chỉ copy skill; không chạy installer/hook. Các bước browser kiểm tra cần Node, Chrome và có thể cần puppeteer-core; tác vụ ảnh tùy chọn có thể cần API key."
+      "notice": "Chỉ copy skill; không chạy installer/hook. Các bước browser kiểm tra cần Node, Chrome và có thể cần puppeteer-core; tác vụ ảnh tùy chọn có thể cần API key.",
+      "description": "Hướng dẫn agent thiết kế website có phong cách riêng, hạn chế giao diện rập khuôn; cài skill cùng theme, tài liệu và script kiểm tra."
     },
     {
       "id": "astryx",
@@ -58,7 +61,8 @@
       "docs": "https://github.com/meta/astryx#getting-started",
       "notice": "Design system của Meta, không phải skill độc lập. Cần React 19+; CLI cần Node 22.13+. init có thể sửa AGENTS.md/CLAUDE.md.",
       "guide": "Chạy trong project React tương thích sau khi review dependency:\n  npm install @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex\n  npm install -D @astryxdesign/cli\n  npx @astryxdesign/cli init\nSau đó làm theo tài liệu để import CSS và thêm theme provider. Cagent không tự chạy npm/init.",
-      "verified_on": "2026-12-10"
+      "verified_on": "2026-12-10",
+      "description": "Bộ component React và theme của Meta để xây giao diện nhất quán; hướng dẫn cài thư viện, theme và CLI vào project."
     },
     {
       "id": "shadcn",
@@ -75,7 +79,8 @@
       "verified_on": "2026-12-10",
       "docs": "https://github.com/shadcn-ui/ui#readme",
       "notice": "Đây là skill shadcn cho agent, chưa cài component UI hoặc sửa package.json. Skill có thể gọi shadcn CLI khi được agent dùng; cần Node và cấu hình project phù hợp.",
-      "guide": "Để cài component UI sau khi review CLI:\n  npx shadcn@latest init\nChỉ init nếu project chưa có components.json. Thêm component theo nhu cầu:\n  npx shadcn@latest add button\nCác lệnh npm/npx là bước thủ công theo docs, cagent chỉ copy skill."
+      "guide": "Để cài component UI sau khi review CLI:\n  npx shadcn@latest init\nChỉ init nếu project chưa có components.json. Thêm component theo nhu cầu:\n  npx shadcn@latest add button\nCác lệnh npm/npx là bước thủ công theo docs, cagent chỉ copy skill.",
+      "description": "Giúp agent tìm, thêm và tùy chỉnh component shadcn/ui đúng cấu hình project; chỉ cài skill, component được thêm riêng."
     },
     {
       "id": "tailwind-css",
@@ -86,7 +91,8 @@
       "docs": "https://tailwindcss.com/docs/installation",
       "notice": "CSS framework, không phải skill. Chọn đúng hướng dẫn cho Vite/Next.js/PostCSS; không cài global.",
       "guide": "Ví dụ CHỈ cho project Vite:\n  npm install tailwindcss @tailwindcss/vite\nTiếp theo thêm tailwindcss() từ @tailwindcss/vite vào plugins của vite.config và thêm @import \"tailwindcss\" vào CSS. Các framework khác dùng hướng dẫn tương ứng trong tài liệu.",
-      "verified_on": "2026-12-10"
+      "verified_on": "2026-12-10",
+      "description": "Framework CSS dùng các class tiện ích để tạo kiểu giao diện; hướng dẫn cài Tailwind và tích hợp vào công cụ build của project."
     },
     {
       "id": "magic-ui",
@@ -97,7 +103,8 @@
       "docs": "https://magicui.design/docs/installation",
       "notice": "Registry component cho project, không phải skill global. Cần project React/Tailwind và thiết lập shadcn phù hợp.",
       "guide": "Review source CLI/registry trước khi chạy thủ công:\n  npx shadcn@latest init\nChỉ chạy init nếu project chưa có cấu hình shadcn. Ví dụ thêm một component theo tài liệu:\n  npx shadcn@latest add @magicui/globe\nĐây là component ví dụ, không cài toàn bộ thư viện. Cagent không chạy CLI từ xa.",
-      "verified_on": "2026-12-10"
+      "verified_on": "2026-12-10",
+      "description": "Bộ component React có chuyển động cho landing page; hướng dẫn thêm từng component vào source project qua registry shadcn."
     },
     {
       "id": "figma-context-mcp",
@@ -110,7 +117,8 @@
       "docs": "https://www.framelink.ai/docs/quickstart",
       "notice": "Framelink MCP của GLips; không phải server chính thức do Figma phát hành. Cần Node và Figma access token. Cagent không ghi token hay tự sửa cấu hình MCP.",
       "guide": "Đọc README upstream và hướng dẫn MCP của client đang dùng.\nPackage: figma-developer-mcp\nLệnh server: npx -y figma-developer-mcp --stdio\nĐặt FIGMA_API_KEY qua môi trường riêng của server; không dán token vào repo hoặc command history. Review/chọn phiên bản package trước khi chạy. Cấu hình JSON trong upstream không dùng trực tiếp cho Codex TOML. Cần cấu hình client và kiểm tra kết nối với file Figma có quyền truy cập.\nNếu muốn MCP chính thức của Figma: https://developers.figma.com/docs/figma-mcp-server/",
-      "verified_on": "2026-12-10"
+      "verified_on": "2026-12-10",
+      "description": "Server MCP đưa dữ liệu bố cục và thiết kế Figma cho agent để dựng UI; hướng dẫn cài package server và kết nối bằng token Figma."
     }
   ]
 }

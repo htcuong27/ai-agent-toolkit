@@ -44,7 +44,7 @@ cagent info astryx
 | `magic-ui` | Registry component | Hướng dẫn shadcn init/add theo component |
 | `figma-context-mcp` | Framelink MCP của GLips | Hướng dẫn package, token và cấu hình client |
 
-`cagent info <id>` hiện nguồn, tài liệu, điều kiện và lệnh mẫu cho mọi mục. Với bốn mục hướng dẫn, `cagent install <id>` chỉ in hướng dẫn; `--apply` và uninstall bị từ chối để không báo cài thành công giả. Không tự sửa dependency, source hoặc cấu hình MCP của project.
+`cagent info <id>` hiện mô tả ngắn về công dụng và nội dung sẽ cài ngay đầu kết quả, sau đó là nguồn, tài liệu, điều kiện và lệnh mẫu cho mọi mục. Với bốn mục hướng dẫn, `cagent install <id>` chỉ in hướng dẫn; `--apply` và uninstall bị từ chối để không báo cài thành công giả. Không tự sửa dependency, source hoặc cấu hình MCP của project.
 
 ```bash
 cagent install impeccable --apply

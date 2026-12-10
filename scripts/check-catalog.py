@@ -32,6 +32,8 @@ with tempfile.TemporaryDirectory() as tmp:
         info = subprocess.run([str(root / 'cagent'), 'info', entry['id']], cwd=project, env=env,
                               capture_output=True, text=True)
         assert info.returncode == 0 and entry['repository'] in info.stdout, info.stderr
+        assert entry['description'].strip()
+        assert info.stdout.splitlines()[1] == 'Mô tả: ' + entry['description']
         if entry['install_mode'] == 'guide':
             for extra, code in [([], 0), (['--apply'], 2), (['--global', '--apply'], 2)]:
                 result = subprocess.run([str(root / 'cagent'), 'install', entry['id'], *extra],

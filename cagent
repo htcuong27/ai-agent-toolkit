@@ -55,7 +55,7 @@ Hướng dẫn: https://github.com/htcuong27/ai-agent-toolkit#readme""")
     if spec is None:
         parser.error('Không có mục này. Xem cagent list.')
     if args.command == 'info' or spec['install_mode'] != 'snapshot':
-        print(f"{spec['id']} — {spec['kind']}\nNguồn: {spec['repository']}\nTài liệu: {spec['docs']}")
+        print(f"{spec['id']} — {spec['kind']}\nMô tả: {spec['description']}\nNguồn: {spec['repository']}\nTài liệu: {spec['docs']}")
         print(spec.get('notice', ''))
         print(spec.get('guide', ''))
         if spec['install_mode'] == 'snapshot':
