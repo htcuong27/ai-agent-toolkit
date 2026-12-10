@@ -27,12 +27,14 @@ Giữ thư mục clone vì lệnh trỏ vào đây. `./install.sh --dry-run` ch�
 
 ```bash
 cagent list
-cagent info ui-ux-pro-max
-cagent install ui-ux-pro-max --apply
+cagent info 1
+cagent install 1 2 3 --apply
 cagent uninstall ui-ux-pro-max --apply
 ```
 
 Các lệnh trên dùng Codex và project hiện tại. Gõ `cagent` để xem ví dụ ngay trong Terminal. Bỏ `--apply` để xem trước, hoặc giữ và gõ `INSTALL` hay `UNINSTALL` để xác nhận.
+
+Dùng số ID trong `cagent list` hoặc tên skill. Có thể trộn cả hai, ví dụ `cagent install 1 hallmark --apply`. Một lệnh dùng chung agent và phạm vi, hỏi xác nhận một lần rồi cài tuần tự. Nếu lỗi giữa chừng, các skill đã cài thành công vẫn được giữ.
 
 ## Xem nhóm và trạng thái
 

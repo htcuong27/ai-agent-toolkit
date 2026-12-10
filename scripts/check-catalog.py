@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory() as tmp:
         blocks = listing.strip().split('\n\n')[1:5]
         assert [b.splitlines()[0] for b in blocks] == ['Design Skills', 'UI & Systems', 'Motion & FX', '3D & Canvas']
         assert [len(b.splitlines()) - 2 for b in blocks] == [4, 4, 4, 4]
-        assert [line.strip().split()[0] for b in blocks for line in b.splitlines()[2:]] == [x['id'] for x in catalog['skills']]
+        assert [line.strip().split()[1] for b in blocks for line in b.splitlines()[2:]] == [x['id'] for x in catalog['skills']]
         assert listing.count('chưa cài') == 16
     for entry in catalog['skills']:
         assert entry['description'].strip()
