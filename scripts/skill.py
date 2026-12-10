@@ -14,6 +14,12 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKER = '.ai-agent-toolkit.json'
+SOURCES = {
+    'ui-ux-pro-max': ('nextlevelbuilder/ui-ux-pro-max-skill', '.claude/skills/ui-ux-pro-max'),
+    'impeccable': ('pbakaus/impeccable', '.agents/skills/impeccable'),
+    'hallmark': ('Nutlope/hallmark', 'skills/hallmark'),
+    'shadcn': ('shadcn-ui/ui', 'skills/shadcn'),
+}
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -23,13 +29,14 @@ def inventory(root):
     for p in root.rglob('*'):
         if p.is_symlink():
             raise ValueError('Từ chối symlink: ' + str(p))
-        if p.is_file() and p.name != MARKER:
+        if p.is_file() and p != root / MARKER:
             result[str(p.relative_to(root))] = digest(p.read_bytes())
     return result
 
 def main():
-    p = argparse.ArgumentParser(description='UI UX Pro Max / Codex; mặc định dry-run')
+    p = argparse.ArgumentParser(description='Skill Codex có nguồn đã khóa; mặc định dry-run')
     p.add_argument('action', choices=['install', 'uninstall'])
+    p.add_argument('--skill', choices=SOURCES, default='ui-ux-pro-max')
     p.add_argument('--scope', choices=['global', 'project'])
     p.add_argument('--project', type=Path)
     p.add_argument('--apply', action='store_true', help='Vẫn yêu cầu gõ xác nhận')
@@ -48,13 +55,16 @@ def main():
         if a.project:
             p.error('--project chỉ dùng với --scope project')
         base = Path.home().resolve()
-    dest = base / '.agents/skills/ui-ux-pro-max'
+    dest = base / '.agents/skills' / a.skill
     for path in [base / '.agents', base / '.agents/skills', dest]:
         if path.is_symlink():
             raise ValueError('Từ chối đích symlink: ' + str(path))
-    spec = json.loads((ROOT / 'catalog/skills.json').read_text())['skills'][0]
-    if spec['repository'] != 'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill':
+    spec = next(x for x in json.loads((ROOT / 'catalog/skills.json').read_text())['skills'] if x['id'] == a.skill)
+    repo, source_path = SOURCES[a.skill]
+    if spec['repository'] != 'https://github.com/' + repo or spec['source_path'] != source_path:
         raise ValueError('Repository không thuộc allowlist chính thức')
+    if spec.get('notice'):
+        print('Lưu ý: ' + spec['notice'])
     if len(spec['commit']) != 40 or any(c not in '0123456789abcdef' for c in spec['commit']):
         raise ValueError('Commit không hợp lệ')
     print(f"{a.action}: {dest}\nNguồn: {spec['repository']}\nCommit: {spec['commit']}\nSHA256: {spec['archive_sha256']}")
@@ -80,14 +90,15 @@ def main():
         shutil.rmtree(dest)
         print('Đã gỡ đúng thư mục skill; giữ nguyên thư mục cha.')
         return
-    url = 'https://codeload.github.com/nextlevelbuilder/ui-ux-pro-max-skill/tar.gz/' + spec['commit']
+    url = 'https://codeload.github.com/' + repo + '/tar.gz/' + spec['commit']
     with urllib.request.urlopen(url, timeout=60) as response:
         if response.geturl() != url:
             raise ValueError('Từ chối chuyển hướng nguồn')
-        archive = response.read(32 * 1024 * 1024 + 1)
-    if len(archive) > 32 * 1024 * 1024 or digest(archive) != spec['archive_sha256']:
+        archive = response.read(128 * 1024 * 1024 + 1)
+    if len(archive) > 128 * 1024 * 1024 or digest(archive) != spec['archive_sha256']:
         raise ValueError('Archive quá lớn hoặc SHA256 không khớp')
-    prefix = 'ui-ux-pro-max-skill-' + spec['commit'] + '/.claude/skills/ui-ux-pro-max/'
+    archive_root = repo.split('/')[1] + '-' + spec['commit'] + '/'
+    prefix = archive_root + source_path + '/'
     # Stage beside destination for an atomic rename; never execute upstream files.
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.toolkit-', dir=dest.parent) as tmp:
@@ -96,7 +107,7 @@ def main():
         total = 0
         with tarfile.open(fileobj=io.BytesIO(archive), mode='r:gz') as tar:
             for member in tar:
-                if member.name == 'ui-ux-pro-max-skill-' + spec['commit'] + '/LICENSE':
+                if member.name in [archive_root + name for name in ('LICENSE', 'LICENSE.md', 'LICENSE.txt')]:
                     if not member.isfile():
                         raise ValueError('LICENSE không hợp lệ')
                     (stage / 'LICENSE.upstream').write_bytes(tar.extractfile(member).read())
@@ -116,10 +127,12 @@ def main():
                 target = stage / rel
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(tar.extractfile(member).read())
+                target.chmod(0o755 if member.mode & 0o111 else 0o644)
         skill = stage / 'SKILL.md'
-        if not skill.is_file() or not (stage / 'scripts/search.py').is_file():
+        if not skill.is_file() or (a.skill == 'ui-ux-pro-max' and not (stage / 'scripts/search.py').is_file()):
             raise ValueError('Thiếu cấu trúc skill bắt buộc')
-        skill.write_text(skill.read_text().replace('.claude/skills/ui-ux-pro-max', '.agents/skills/ui-ux-pro-max'))
+        if a.skill == 'ui-ux-pro-max':
+            skill.write_text(skill.read_text().replace('.claude/skills/ui-ux-pro-max', '.agents/skills/ui-ux-pro-max'))
         manifest = dict(toolkit='ai-agent-toolkit', version='0.1.0', destination=str(dest), source=spec, files=inventory(stage))
         (stage / MARKER).write_text(json.dumps(manifest, indent=2) + '\n')
         if os.path.lexists(dest):

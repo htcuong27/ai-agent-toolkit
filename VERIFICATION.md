@@ -25,3 +25,12 @@ Chưa kiểm tra: Codex tự nhận và dùng skill trong phiên thật; cài gl
 - PASS: gọi cagent qua PATH từ project khác; mặc định chỉ xem trước.
 - PASS: từ chối ghi đè lệnh khác; bài kiểm tra cài/gỡ snapshot vẫn đạt.
 - install.sh nay đăng ký CLI; menu cài skill cũ nằm ở scripts/install-skill.sh.
+
+## Catalog 8 mục
+
+- PASS: đủ 8 ID, info/source/docs cho từng mục, phân biệt snapshot và hướng dẫn.
+- PASS: 4 đường cài/gỡ với archive tổng hợp; giữ executable bit; từ chối SHA-256 sai và giữ file người dùng lồng trong skill.
+- PASS: archive thật của Impeccable, Hallmark và shadcn tải từ codeload theo commit, hash khớp catalog; cài/gỡ tại project tạm bằng archive đã tải. Không chạy script upstream.
+- PASS: thư viện/MCP chỉ in hướng dẫn; --apply bị chặn; không sửa project.
+- PASS: kiểm tra setup command và hồi quy UI UX Pro Max.
+- Chưa kiểm tra: agent thực sự dùng các skill mới, engine/hook Impeccable, kiểm tra browser Hallmark, component shadcn, npm/init Astryx/Tailwind/Magic UI, token và kết nối Figma. Bốn mục thư viện/MCP chưa có tự động cài/gỡ.

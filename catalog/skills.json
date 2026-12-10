@@ -1,13 +1,116 @@
 {
   "version": "0.1.0",
-  "skills": [{
-    "id": "ui-ux-pro-max",
-    "agents": ["codex"],
-    "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-    "commit": "9ea32acb021f2a8cc1389cc941f9219c75d16e8e",
-    "archive_sha256": "9ca2f033380f14602aceeefd27694b92219ddb9b9e71fde7db39d8b805ab2770",
-    "source_path": ".claude/skills/ui-ux-pro-max",
-    "license": "MIT",
-    "verified_on": "2026-12-10"
-  }]
+  "skills": [
+    {
+      "id": "ui-ux-pro-max",
+      "agents": [
+        "codex"
+      ],
+      "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "9ea32acb021f2a8cc1389cc941f9219c75d16e8e",
+      "archive_sha256": "9ca2f033380f14602aceeefd27694b92219ddb9b9e71fde7db39d8b805ab2770",
+      "source_path": ".claude/skills/ui-ux-pro-max",
+      "license": "MIT",
+      "verified_on": "2026-12-10",
+      "kind": "skill",
+      "install_mode": "snapshot",
+      "docs": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill#readme",
+      "notice": "Chỉ copy skill và dữ liệu. Không chạy script upstream khi cài."
+    },
+    {
+      "id": "impeccable",
+      "agents": [
+        "codex"
+      ],
+      "kind": "skill",
+      "install_mode": "snapshot",
+      "repository": "https://github.com/pbakaus/impeccable",
+      "commit": "765eaf150c11e7460129e1d30643678d6eae55b2",
+      "archive_sha256": "1f3427ffb5779190110fc2a8651835b891bb352d30473ca24a6b8a3fbe0f851c",
+      "source_path": ".agents/skills/impeccable",
+      "license": "Apache-2.0",
+      "verified_on": "2026-12-10",
+      "docs": "https://github.com/pbakaus/impeccable#readme",
+      "notice": "Chỉ copy skill Codex; không cài hook hoặc subagent. Khi dùng, launcher có thể tải/chạy engine và skill có thể gọi dịch vụ upstream. Cài snapshot chưa xác minh engine hoặc telemetry lúc sử dụng."
+    },
+    {
+      "id": "hallmark",
+      "agents": [
+        "codex"
+      ],
+      "kind": "skill",
+      "install_mode": "snapshot",
+      "repository": "https://github.com/Nutlope/hallmark",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "archive_sha256": "8e9aad5c7fc22efa579a03b6c04cfe61352f5ad28e7b610fda335991be963601",
+      "source_path": "skills/hallmark",
+      "license": "MIT",
+      "verified_on": "2026-12-10",
+      "docs": "https://github.com/Nutlope/hallmark#readme",
+      "notice": "Chỉ copy skill; không chạy installer/hook. Các bước browser kiểm tra cần Node, Chrome và có thể cần puppeteer-core; tác vụ ảnh tùy chọn có thể cần API key."
+    },
+    {
+      "id": "astryx",
+      "kind": "design-system",
+      "install_mode": "guide",
+      "agents": [],
+      "repository": "https://github.com/meta/astryx",
+      "docs": "https://github.com/meta/astryx#getting-started",
+      "notice": "Design system của Meta, không phải skill độc lập. Cần React 19+; CLI cần Node 22.13+. init có thể sửa AGENTS.md/CLAUDE.md.",
+      "guide": "Chạy trong project React tương thích sau khi review dependency:\n  npm install @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex\n  npm install -D @astryxdesign/cli\n  npx @astryxdesign/cli init\nSau đó làm theo tài liệu để import CSS và thêm theme provider. Cagent không tự chạy npm/init.",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "id": "shadcn",
+      "agents": [
+        "codex"
+      ],
+      "kind": "skill",
+      "install_mode": "snapshot",
+      "repository": "https://github.com/shadcn-ui/ui",
+      "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+      "archive_sha256": "662d4d44757265ba79e61e8b31ff061a691cc04b4ae01cd9fc2f2790532d0389",
+      "source_path": "skills/shadcn",
+      "license": "MIT",
+      "verified_on": "2026-12-10",
+      "docs": "https://github.com/shadcn-ui/ui#readme",
+      "notice": "Đây là skill shadcn cho agent, chưa cài component UI hoặc sửa package.json. Skill có thể gọi shadcn CLI khi được agent dùng; cần Node và cấu hình project phù hợp.",
+      "guide": "Để cài component UI sau khi review CLI:\n  npx shadcn@latest init\nChỉ init nếu project chưa có components.json. Thêm component theo nhu cầu:\n  npx shadcn@latest add button\nCác lệnh npm/npx là bước thủ công theo docs, cagent chỉ copy skill."
+    },
+    {
+      "id": "tailwind-css",
+      "kind": "css-library",
+      "install_mode": "guide",
+      "agents": [],
+      "repository": "https://github.com/tailwindlabs/tailwindcss",
+      "docs": "https://tailwindcss.com/docs/installation",
+      "notice": "CSS framework, không phải skill. Chọn đúng hướng dẫn cho Vite/Next.js/PostCSS; không cài global.",
+      "guide": "Ví dụ CHỈ cho project Vite:\n  npm install tailwindcss @tailwindcss/vite\nTiếp theo thêm tailwindcss() từ @tailwindcss/vite vào plugins của vite.config và thêm @import \"tailwindcss\" vào CSS. Các framework khác dùng hướng dẫn tương ứng trong tài liệu.",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "id": "magic-ui",
+      "kind": "ui-registry",
+      "install_mode": "guide",
+      "agents": [],
+      "repository": "https://github.com/magicuidesign/magicui",
+      "docs": "https://magicui.design/docs/installation",
+      "notice": "Registry component cho project, không phải skill global. Cần project React/Tailwind và thiết lập shadcn phù hợp.",
+      "guide": "Review source CLI/registry trước khi chạy thủ công:\n  npx shadcn@latest init\nChỉ chạy init nếu project chưa có cấu hình shadcn. Ví dụ thêm một component theo tài liệu:\n  npx shadcn@latest add @magicui/globe\nĐây là component ví dụ, không cài toàn bộ thư viện. Cagent không chạy CLI từ xa.",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "id": "figma-context-mcp",
+      "kind": "mcp",
+      "install_mode": "guide",
+      "agents": [
+        "codex"
+      ],
+      "repository": "https://github.com/GLips/Figma-Context-MCP",
+      "docs": "https://www.framelink.ai/docs/quickstart",
+      "notice": "Framelink MCP của GLips; không phải server chính thức do Figma phát hành. Cần Node và Figma access token. Cagent không ghi token hay tự sửa cấu hình MCP.",
+      "guide": "Đọc README upstream và hướng dẫn MCP của client đang dùng.\nPackage: figma-developer-mcp\nLệnh server: npx -y figma-developer-mcp --stdio\nĐặt FIGMA_API_KEY qua môi trường riêng của server; không dán token vào repo hoặc command history. Review/chọn phiên bản package trước khi chạy. Cấu hình JSON trong upstream không dùng trực tiếp cho Codex TOML. Cần cấu hình client và kiểm tra kết nối với file Figma có quyền truy cập.\nNếu muốn MCP chính thức của Figma: https://developers.figma.com/docs/figma-mcp-server/",
+      "verified_on": "2026-12-10"
+    }
+  ]
 }

@@ -4,7 +4,7 @@ Demo quản lý skill trong private repository `htcuong27/ai-agent-toolkit`. Ch�
 
 ## Phạm vi
 
-Chỉ **UI UX Pro Max → Codex**. `configs/claude` và `configs/gemini` là chỗ giữ tài liệu, chưa hỗ trợ cài. Cần macOS, Bash và Python 3.9+ (`python3 --version`); cài thật cần HTTPS tới GitHub. Không cần npm, npx hoặc thư viện Python ngoài.
+Catalog có đủ **8 mục** trong danh sách ban đầu. Bốn skill hỗ trợ cài/gỡ snapshot cho **Codex**; bốn mục thư viện/MCP có hướng dẫn thiết lập theo project. `configs/claude` và `configs/gemini` chưa hỗ trợ cài. Cần macOS, Bash và Python 3.9+ (`python3 --version`); cài thật cần HTTPS tới GitHub. Không cần npm, npx hoặc thư viện Python ngoài.
 
 ## Clone và cài lệnh một lần
 
@@ -24,6 +24,45 @@ cagent list
 ```
 
 Xem trước thiết lập: `./install.sh --dry-run`. Chạy lại an toàn nếu symlink đã trỏ đúng clone; từ chối ghi đè lệnh khác. Giữ nguyên thư mục clone vì `cagent` trỏ vào đây. `install.sh` chỉ đăng ký lệnh, không cài skill.
+
+## Danh sách đầy đủ
+
+```bash
+cagent list
+cagent info impeccable
+cagent info astryx
+```
+
+| ID | Nội dung | Cagent hỗ trợ |
+|---|---|---|
+| `ui-ux-pro-max` | Skill thiết kế | Cài/gỡ project hoặc global |
+| `impeccable` | Skill tinh chỉnh UI | Cài/gỡ project hoặc global, không cài hook/subagent |
+| `hallmark` | Skill thiết kế | Cài/gỡ project hoặc global, không cài hook |
+| `astryx` | Design system Meta | Hướng dẫn npm/init và React 19+ |
+| `shadcn` | Skill chính thức của shadcn/ui | Cài/gỡ skill; component UI thiết lập riêng |
+| `tailwind-css` | CSS framework | Hướng dẫn theo framework; có ví dụ Vite |
+| `magic-ui` | Registry component | Hướng dẫn shadcn init/add theo component |
+| `figma-context-mcp` | Framelink MCP của GLips | Hướng dẫn package, token và cấu hình client |
+
+`cagent info <id>` hiện nguồn, tài liệu, điều kiện và lệnh mẫu cho mọi mục. Với bốn mục hướng dẫn, `cagent install <id>` chỉ in hướng dẫn; `--apply` và uninstall bị từ chối để không báo cài thành công giả. Không tự sửa dependency, source hoặc cấu hình MCP của project.
+
+```bash
+cagent install impeccable --apply
+cagent install hallmark --apply
+cagent install shadcn --apply
+```
+
+Mỗi lệnh hỏi xác nhận `INSTALL`; thêm `--global` để dùng chung các project. Tránh cài chồng nhiều skill thiết kế có phạm vi kích hoạt tương tự; gọi tên skill bạn muốn dùng trong prompt.
+
+```bash
+cagent info astryx
+cagent info shadcn
+cagent info tailwind-css
+cagent info magic-ui
+cagent info figma-context-mcp
+```
+
+Các lệnh npm/npx trong hướng dẫn là ví dụ thủ công từ nguồn upstream, không thuộc cơ chế cài snapshot đã khóa của cagent. Review source và chọn phiên bản package trước khi chạy. Thiết lập project và MCP vẫn cần kiểm tra trong ứng dụng thực tế.
 
 ## Lệnh mẫu để copy/paste
 
@@ -64,7 +103,7 @@ cagent uninstall ui-ux-pro-max          # xem trước gỡ
 cagent uninstall ui-ux-pro-max --apply  # gõ UNINSTALL để gỡ
 ```
 
-Project đích là **thư mục hiện tại**, không tự tìm gốc Git. Thêm `--global` khi muốn cài/gỡ skill cho mọi project. `cagent list` đọc catalog local, không cần mạng; hiện có UI UX Pro Max cho Codex.
+Project đích là **thư mục hiện tại**, không tự tìm gốc Git. Thêm `--global` khi muốn cài/gỡ skill cho mọi project. `cagent list` đọc catalog local, không cần mạng; hiện có 8 mục với loại và chế độ cài hiển thị rõ.
 
 Skill global dùng `~/.agents/skills/ui-ux-pro-max`, project dùng `<project>/.agents/skills/ui-ux-pro-max`. Kiểm tra skill trùng trong `~/.codex/skills` trước khi cài global. Sau khi cài, mở phiên Codex mới; chưa kiểm tra Codex tự nạp skill trong phiên thật.
 
@@ -77,8 +116,9 @@ Gỡ riêng lệnh: kiểm tra `ls -l ~/.local/bin/cagent`, sau đó `unlink ~/.
 - Nguồn chính thức: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 - Template Codex: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/9ea32acb021f2a8cc1389cc941f9219c75d16e8e/src/ui-ux-pro-max/templates/platforms/codex.json
 - Commit đầy đủ và SHA-256 archive nằm trong `catalog/skills.json`. Không theo `main` hoặc tự cập nhật.
-- Chỉ tải archive từ HTTPS codeload chính thức, từ chối redirect, kiểm tra hash trước khi đọc nội dung. Không chạy script upstream, hook, pip, npm hoặc remote shell. Skill chứa hướng dẫn và Python upstream: agent có thể chạy chúng khi dùng skill về sau; hãy review trước khi cho agent dùng.
-- Copy snapshot skill `.claude/skills/ui-ux-pro-max` (data/scripts/references) và LICENSE; đổi đường dẫn `.claude/skills/ui-ux-pro-max` trong SKILL.md thành `.agents/skills/ui-ux-pro-max`. Không thực thi generator upstream.
+- Chỉ tải archive từ HTTPS codeload chính thức, từ chối redirect, kiểm tra hash trước khi đọc nội dung. Không chạy script upstream, hook, pip, npm hoặc remote shell khi cài snapshot. Skill chứa hướng dẫn và Python upstream: agent có thể chạy chúng khi dùng skill về sau; hãy review trước khi cho agent dùng.
+- Copy snapshot từ source_path đã khóa trong catalog và giữ LICENSE. Riêng UI UX Pro Max đổi đường dẫn `.claude/skills/ui-ux-pro-max` trong SKILL.md thành `.agents/skills/ui-ux-pro-max`. Giữ quyền thực thi của script cần thiết, không chạy generator upstream. Giới hạn tải archive 128 MiB, nội dung skill 64 MiB.
+- Impeccable copy theo hướng dẫn manual upstream: không có hook/subagent; launcher có thể tải engine khi agent dùng skill. Hallmark cần môi trường browser/Node cho một số kiểm tra. Skill shadcn có thể gọi CLI khi dùng nhưng cài skill chưa cài component. Xem notice của từng mục trước khi xác nhận.
 - SHA-256 bảo vệ tính toàn vẹn của snapshot đã chọn, không chứng minh toàn bộ nội dung upstream an toàn. Khi nâng phiên bản phải review nguồn và cập nhật commit/hash cùng nhau. Không sửa catalog từ nguồn không tin cậy.
 
 ## Gỡ an toàn
@@ -92,6 +132,7 @@ Manifest là dấu sở hữu cục bộ, không phải chữ ký chống kẻ c
 ```bash
 bash -n install.sh scripts/*.sh
 python3 scripts/check-command.py
+python3 scripts/check-catalog.py
 python3 scripts/check-demo.py
 ```
 
