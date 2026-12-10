@@ -17,6 +17,11 @@ root = Path(__file__).resolve().parents[1]
 catalog = json.loads((root / 'catalog/skills.json').read_text())
 assert len(catalog['skills']) == 16
 assert len({x['id'] for x in catalog['skills']}) == 16
+listing = subprocess.run([str(root / 'cagent'), 'list'], capture_output=True, text=True, check=True).stdout
+blocks = listing.strip().split('\n\n')
+assert [block.splitlines()[0] for block in blocks] == ['Design Skills', 'UI & Systems', 'Motion & FX', '3D & Canvas']
+assert [len(block.splitlines()) - 1 for block in blocks] == [4, 4, 4, 4]
+assert [line.strip().split()[0] for block in blocks for line in block.splitlines()[1:]] == [entry['id'] for entry in catalog['skills']]
 spec = importlib.util.spec_from_file_location('installer', root / 'scripts/skill.py')
 installer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(installer)

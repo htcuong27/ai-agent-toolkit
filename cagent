@@ -50,8 +50,15 @@ Hướng dẫn: https://github.com/htcuong27/ai-agent-toolkit#readme""")
     args = parser.parse_args()
     catalog = json.loads((ROOT / 'catalog/skills.json').read_text())
     if args.command == 'list':
+        groups = {}
         for skill in catalog['skills']:
-            print(f"{skill['id']:<20} | {skill['kind']:<12} | {'cài/gỡ Codex' if skill['install_mode'] == 'snapshot' else 'hướng dẫn thiết lập'}")
+            groups.setdefault(skill['group'], []).append(skill)
+        for index, (group, skills) in enumerate(groups.items()):
+            if index:
+                print()
+            print(group)
+            for skill in skills:
+                print(f"  {skill['id']:<20} | {skill['kind']:<14} | {'cài/gỡ Codex' if skill['install_mode'] == 'snapshot' else 'hướng dẫn thiết lập'}")
         return 0
     spec = next((x for x in catalog['skills'] if x['id'] == args.skill), None)
     if spec is None:

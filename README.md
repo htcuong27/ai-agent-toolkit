@@ -27,6 +27,8 @@ Xem trước thiết lập: `./install.sh --dry-run`. Chạy lại an toàn nế
 
 ## Danh sách đầy đủ
 
+`cagent list` chia thành bốn phần: **Design Skills**, **UI & Systems**, **Motion & FX**, **3D & Canvas**, theo danh sách gốc. Mỗi phần hiện ID, loại công cụ và cách cài; dùng ID với `cagent info` hoặc `cagent install` như trước.
+
 ```bash
 cagent list
 cagent info impeccable
