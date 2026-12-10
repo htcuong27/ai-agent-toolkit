@@ -6,7 +6,8 @@
       "agents": [
         "codex",
         "claude",
-        "gemini"
+        "gemini",
+        "antigravity"
       ],
       "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "commit": "9ea32acb021f2a8cc1389cc941f9219c75d16e8e",
@@ -26,7 +27,8 @@
       "agents": [
         "codex",
         "claude",
-        "gemini"
+        "gemini",
+        "antigravity"
       ],
       "kind": "skill",
       "install_mode": "snapshot",
@@ -46,7 +48,8 @@
       "agents": [
         "codex",
         "claude",
-        "gemini"
+        "gemini",
+        "antigravity"
       ],
       "kind": "skill",
       "install_mode": "snapshot",
@@ -68,7 +71,8 @@
       "agents": [
         "codex",
         "claude",
-        "gemini"
+        "gemini",
+        "antigravity"
       ],
       "repository": "https://github.com/meta/astryx",
       "docs": "https://github.com/meta/astryx#getting-started",
@@ -83,7 +87,8 @@
       "agents": [
         "codex",
         "claude",
-        "gemini"
+        "gemini",
+        "antigravity"
       ],
       "kind": "skill",
       "install_mode": "snapshot",
@@ -106,7 +111,8 @@
       "agents": [
         "codex",
         "claude",
-        "gemini"
+        "gemini",
+        "antigravity"
       ],
       "repository": "https://github.com/tailwindlabs/tailwindcss",
       "docs": "https://tailwindcss.com/docs/installation",
@@ -123,7 +129,8 @@
       "agents": [
         "codex",
         "claude",
-        "gemini"
+        "gemini",
+        "antigravity"
       ],
       "repository": "https://github.com/magicuidesign/magicui",
       "docs": "https://magicui.design/docs/installation",
@@ -140,7 +147,8 @@
       "agents": [
         "codex",
         "claude",
-        "gemini"
+        "gemini",
+        "antigravity"
       ],
       "repository": "https://github.com/GLips/Figma-Context-MCP",
       "docs": "https://www.framelink.ai/docs/quickstart",
@@ -157,7 +165,8 @@
       "agents": [
         "codex",
         "claude",
-        "gemini"
+        "gemini",
+        "antigravity"
       ],
       "repository": "https://github.com/remotion-dev/skills",
       "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -178,7 +187,8 @@
       "agents": [
         "codex",
         "claude",
-        "gemini"
+        "gemini",
+        "antigravity"
       ],
       "repository": "https://github.com/ManimCommunity/manim",
       "docs": "https://docs.manim.community/en/stable/installation/uv.html",
@@ -195,7 +205,8 @@
       "agents": [
         "codex",
         "claude",
-        "gemini"
+        "gemini",
+        "antigravity"
       ],
       "repository": "https://github.com/motiondivision/motion",
       "docs": "https://motion.dev/docs/react-installation",
@@ -212,7 +223,8 @@
       "agents": [
         "codex",
         "claude",
-        "gemini"
+        "gemini",
+        "antigravity"
       ],
       "repository": "https://github.com/greensock/gsap-skills",
       "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
@@ -233,7 +245,8 @@
       "agents": [
         "codex",
         "claude",
-        "gemini"
+        "gemini",
+        "antigravity"
       ],
       "repository": "https://github.com/excalidraw/excalidraw",
       "docs": "https://docs.excalidraw.com/docs/@excalidraw/excalidraw/installation",
@@ -250,7 +263,8 @@
       "agents": [
         "codex",
         "claude",
-        "gemini"
+        "gemini",
+        "antigravity"
       ],
       "repository": "https://github.com/mrdoob/three.js",
       "docs": "https://threejs.org/manual/en/installation.html",
@@ -267,7 +281,8 @@
       "agents": [
         "codex",
         "claude",
-        "gemini"
+        "gemini",
+        "antigravity"
       ],
       "repository": "https://github.com/ahujasid/mcp-for-blender",
       "docs": "https://github.com/ahujasid/mcp-for-blender#readme",
@@ -284,7 +299,8 @@
       "agents": [
         "codex",
         "claude",
-        "gemini"
+        "gemini",
+        "antigravity"
       ],
       "repository": "https://github.com/danielgatis/rembg",
       "docs": "https://github.com/danielgatis/rembg#installation",

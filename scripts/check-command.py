@@ -40,7 +40,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert r.returncode == 0, r.stderr
         assert 'ui-ux-pro-max' in r.stdout
         if args in [(), ('--help',)]:
-            assert 'cagent install ui-ux-pro-max --global --apply' in r.stdout
+            assert 'cagent install ui-ux-pro-max --agent antigravity --global --apply' in r.stdout
             assert 'cagent uninstall ui-ux-pro-max --apply' in r.stdout
             assert 'chỉ xem trước' in r.stdout
     assert not list(project.iterdir())

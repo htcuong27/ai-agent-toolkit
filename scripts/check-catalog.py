@@ -44,7 +44,7 @@ with tempfile.TemporaryDirectory() as tmp:
             repo, source = installer.SOURCES[entry['id']]
             archive_root = repo.split('/')[1] + '-' + entry['commit'] + '/'
             stream = io.BytesIO()
-            source_paths = [source] if entry['id'] != 'impeccable' else [d + '/skills/impeccable' for d in installer.AGENT_DIRS.values()]
+            source_paths = [source] if entry['id'] != 'impeccable' else [d + '/skills/impeccable' for d in dict.fromkeys(installer.AGENT_DIRS.values())]
             with tarfile.open(fileobj=stream, mode='w:gz') as tar:
                 for source_path in source_paths:
                     body = b'---\nname: demo\n---\n.claude/skills/ui-ux-pro-max\n' if entry['id'] == 'ui-ux-pro-max' else source_path.encode()
@@ -70,18 +70,26 @@ with tempfile.TemporaryDirectory() as tmp:
                 argv = ['skill.py', 'install', '--skill', entry['id'], '--agent', agent, '--scope', scope]
                 if scope == 'project':
                     argv += ['--project', str(project)]
-                dest = installer.destination(target_base, entry['id'], agent)
+                dest = installer.destination(target_base, entry['id'], agent, scope)
                 with patch.object(installer, 'ROOT', test_root), patch.object(sys, 'argv', argv), \
                      patch.dict(os.environ, env), patch.object(installer.urllib.request, 'urlopen', download), \
                      contextlib.redirect_stdout(io.StringIO()):
+                    gitignore = target_base / '.gitignore'
+                    before = gitignore.read_bytes() if gitignore.exists() else None
                     installer.main()
                     assert not dest.exists()  # Dry-run.
+                    assert (gitignore.read_bytes() if gitignore.exists() else None) == before
                     argv.append('--apply')
                     with patch('builtins.input', return_value='no'):
                         installer.main()
                     assert not dest.exists()
                     with patch('builtins.input', return_value='INSTALL'):
                         installer.main()
+                    if scope == 'project':
+                        rule = ('/' + dest.relative_to(target_base).as_posix() + '/').encode()
+                        assert gitignore.read_bytes().splitlines().count(rule) == 1
+                    else:
+                        assert not gitignore.exists()
                     body = (dest / 'SKILL.md').read_text()
                     if entry['install_mode'] == 'snapshot':
                         assert (dest / 'scripts/search.py').stat().st_mode & 0o111
@@ -93,7 +101,7 @@ with tempfile.TemporaryDirectory() as tmp:
                         assert body.startswith('---\nname: ' + entry['id'] + '\ndescription: ')
                         assert entry['docs'] in body and entry['guide'] in body
                         assert 'không phải skill chính thức' in body
-                    assert installer.install_status(target_base, entry['id'], agent) == 'đã cài'
+                    assert installer.install_status(target_base, entry['id'], agent, scope) == 'đã cài'
                     try:
                         installer.main()
                     except ValueError as exc:
@@ -103,7 +111,7 @@ with tempfile.TemporaryDirectory() as tmp:
                     nested = dest / 'user-notes' / installer.MARKER
                     nested.parent.mkdir()
                     nested.write_text('preserve user file')
-                    assert installer.install_status(target_base, entry['id'], agent) == 'đã cài, đã sửa'
+                    assert installer.install_status(target_base, entry['id'], agent, scope) == 'đã cài, đã sửa'
                     argv[1] = 'uninstall'
                     try:
                         installer.main()
@@ -120,7 +128,7 @@ with tempfile.TemporaryDirectory() as tmp:
                     with patch('builtins.input', return_value='UNINSTALL'):
                         installer.main()
                     assert not dest.exists()
-                    assert installer.install_status(target_base, entry['id'], agent) == 'chưa cài'
+                    assert installer.install_status(target_base, entry['id'], agent, scope) == 'chưa cài'
                     if entry['install_mode'] == 'snapshot':
                         wrong = dict(entry, archive_sha256='0' * 64)
                         catalog_path.write_text(json.dumps({'skills': [wrong]}))
@@ -133,6 +141,8 @@ with tempfile.TemporaryDirectory() as tmp:
                             else:
                                 raise AssertionError('Bad digest accepted')
                         catalog_path.write_text(json.dumps({'skills': [entry]}))
+    assert installer.destination(home, 'motion', 'antigravity', 'global') == home / '.gemini/config/skills/motion'
+    assert installer.destination(project, 'motion', 'antigravity') == installer.destination(project, 'motion', 'codex')
     # Gemini's shared alias must not be reported absent or overwritten.
     alias = installer.destination(project, 'motion', 'codex')
     alias.mkdir(parents=True)
@@ -146,4 +156,4 @@ with tempfile.TemporaryDirectory() as tmp:
     assert installer.install_status(project, 'motion', 'gemini') == 'xung đột tại .agents'
     assert not installer.destination(project, 'motion', 'gemini').exists()
     assert not list(home.rglob('SKILL.md'))
-print('PASS: 16 skills × 3 agents × 2 scopes; dry-run/cancel/install/uninstall, variants, status, data protection, digest rejection and Gemini alias protection.')
+print('PASS: 16 skills × 4 agents × 2 scopes; dry-run/cancel/install/uninstall, variants, status, data protection, digest rejection and Gemini alias protection.')

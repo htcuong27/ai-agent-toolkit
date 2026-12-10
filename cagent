@@ -13,33 +13,18 @@ from skill import AGENT_DIRS, destination, install_status
 
 def main():
     parser = argparse.ArgumentParser(
-        description='Cài/gỡ skill cho Codex, Claude Code, Gemini CLI; mặc định dry-run.',
+        description='Cài/gỡ skill cho Codex, Claude Code, Gemini CLI và Antigravity; mặc định dry-run.',
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="""Ví dụ — copy/paste:
+        epilog="""Ví dụ:
   cagent list
-  cagent list --agent claude
-  cagent list --agent gemini --global
-  cagent info astryx --agent claude
+  cagent info ui-ux-pro-max
+  cagent install ui-ux-pro-max --apply                              # Project
+  cagent install ui-ux-pro-max --agent antigravity --global --apply  # Global
+  cagent uninstall ui-ux-pro-max --apply                           # Gỡ khỏi project
+  cagent uninstall ui-ux-pro-max --agent antigravity --global --apply  # Gỡ global
 
-  # Project: chạy tại thư mục gốc project
-  cagent install ui-ux-pro-max
-  cagent install ui-ux-pro-max --apply
-  cagent install impeccable --agent claude --apply
-  cagent install astryx --agent gemini --apply
-
-  # Global: dùng chung cho mọi project
-  cagent install ui-ux-pro-max --global
-  cagent install ui-ux-pro-max --global --apply
-  cagent install motion --agent claude --global --apply
-
-  # Gỡ skill của agent đã chọn
-  cagent uninstall ui-ux-pro-max --apply
-  cagent uninstall ui-ux-pro-max --global --apply
-  cagent uninstall astryx --agent gemini --apply
-
-Không có --apply: chỉ xem trước, không thay đổi file.
-Có --apply: gõ INSTALL hoặc UNINSTALL để xác nhận.
-Cài/gỡ skill không cài/gỡ runtime npm/Python hoặc cấu hình MCP.
+Mặc định dùng Codex. Đổi bằng --agent codex|claude|gemini|antigravity.
+Bỏ --apply để chỉ xem trước. Khi chạy thật, xác nhận bằng INSTALL hoặc UNINSTALL.
 Hướng dẫn: https://github.com/htcuong27/ai-agent-toolkit#readme""")
     commands = parser.add_subparsers(dest='command', required=True)
     for name, help_text in [('list', 'Liệt kê skill và trạng thái tại đích chọn'),
@@ -60,7 +45,7 @@ Hướng dẫn: https://github.com/htcuong27/ai-agent-toolkit#readme""")
     scope = 'global' if args.global_scope else 'project'
     catalog = json.loads((ROOT / 'catalog/skills.json').read_text())
     if args.command == 'list':
-        print(f'Agent: {args.agent} | Scope: {scope} | Đích: {base / AGENT_DIRS[args.agent] / "skills"}')
+        print(f'Agent: {args.agent} | Scope: {scope} | Đích: {destination(base, "", args.agent, scope)}')
         print('Cài/gỡ là khả năng; trạng thái chỉ xét thư mục agent/scope đang chọn.')
         groups = {}
         for spec in catalog['skills']:
@@ -70,7 +55,7 @@ Hướng dẫn: https://github.com/htcuong27/ai-agent-toolkit#readme""")
             print(f"  {'ID':<20} | {'Nguồn skill':<13} | Khả năng | Trạng thái")
             for spec in skills:
                 origin = 'upstream' if spec['install_mode'] == 'snapshot' else 'toolkit guide'
-                print(f"  {spec['id']:<20} | {origin:<13} | cài/gỡ   | {install_status(base, spec['id'], args.agent)}")
+                print(f"  {spec['id']:<20} | {origin:<13} | cài/gỡ   | {install_status(base, spec['id'], args.agent, scope)}")
         if args.agent == 'gemini':
             print('\nGemini cũng đọc .agents/skills và ưu tiên nó hơn .gemini/skills cùng tên. Trạng thái không bao quát plugin/skill đổi tên.')
         return 0
@@ -81,8 +66,8 @@ Hướng dẫn: https://github.com/htcuong27/ai-agent-toolkit#readme""")
         print(f"{spec['id']} — {spec['kind']}\nMô tả: {spec['description']}\nNguồn tham chiếu: {spec['repository']}\nTài liệu: {spec['docs']}")
         print('Gói cài: ' + ('skill upstream đã khóa commit/hash' if spec['install_mode'] == 'snapshot'
                               else 'skill hướng dẫn do ai-agent-toolkit tạo, không phải skill upstream'))
-        print(f'Agent: {args.agent} | Scope: {scope}\nĐích: {destination(base, args.skill, args.agent)}')
-        print('Trạng thái: ' + install_status(base, args.skill, args.agent))
+        print(f'Agent: {args.agent} | Scope: {scope}\nĐích: {destination(base, args.skill, args.agent, scope)}')
+        print('Trạng thái: ' + install_status(base, args.skill, args.agent, scope))
         print(spec.get('notice', ''))
         print(spec.get('guide', ''))
         suffix = f' --agent {args.agent}' + (' --global' if args.global_scope else '')

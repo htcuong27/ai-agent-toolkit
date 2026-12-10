@@ -15,7 +15,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKER = '.ai-agent-toolkit.json'
-AGENT_DIRS = {'codex': '.agents', 'claude': '.claude', 'gemini': '.gemini'}
+AGENT_DIRS = {'codex': '.agents', 'claude': '.claude', 'gemini': '.gemini', 'antigravity': '.agents'}
 SOURCES = {
     'ui-ux-pro-max': ('nextlevelbuilder/ui-ux-pro-max-skill', '.claude/skills/ui-ux-pro-max'),
     'impeccable': ('pbakaus/impeccable', '.agents/skills/impeccable'),
@@ -40,12 +40,13 @@ def inventory(root):
     return result
 
 
-def destination(base, skill_id, agent):
-    return base / AGENT_DIRS[agent] / 'skills' / skill_id
+def destination(base, skill_id, agent, scope='project'):
+    folder = '.gemini/config' if agent == 'antigravity' and scope == 'global' else AGENT_DIRS[agent]
+    return base / folder / 'skills' / skill_id
 
 
-def install_status(base, skill_id, agent):
-    dest = destination(base, skill_id, agent)
+def install_status(base, skill_id, agent, scope='project'):
+    dest = destination(base, skill_id, agent, scope)
     shared = destination(base, skill_id, 'codex')
     if agent == 'gemini' and os.path.lexists(shared):
         return 'có qua .agents (ưu tiên)' if (shared / 'SKILL.md').is_file() else 'xung đột tại .agents'
@@ -130,10 +131,24 @@ def extract_snapshot(stage, spec, agent):
         skill.write_text(skill.read_text().replace('.claude/skills/ui-ux-pro-max', AGENT_DIRS[agent] + '/skills/ui-ux-pro-max'))
 
 
+def add_gitignore_rule(path, rule):
+    if path.is_symlink() or (path.exists() and not path.is_file()):
+        raise ValueError('Cần .gitignore là file thường: ' + str(path))
+    with path.open('a+b') as handle:
+        handle.seek(0)
+        content = handle.read()
+        entry = rule.encode('utf-8')
+        if entry in content.splitlines():
+            return
+        newline = b'\r\n' if b'\r\n' in content else b'\n'
+        separator = newline if content and not content.endswith(b'\n') else b''
+        handle.write(separator + entry + newline)
+
+
 def main():
     catalog = json.loads((ROOT / 'catalog/skills.json').read_text())
     specs = {item['id']: item for item in catalog['skills']}
-    p = argparse.ArgumentParser(description='Cài/gỡ skill cho Codex, Claude Code, Gemini CLI; mặc định dry-run')
+    p = argparse.ArgumentParser(description='Cài/gỡ skill cho Codex, Claude Code, Gemini CLI và Antigravity; mặc định dry-run')
     p.add_argument('action', choices=['install', 'uninstall'])
     p.add_argument('--skill', choices=specs, default='ui-ux-pro-max')
     p.add_argument('--agent', choices=AGENT_DIRS, default='codex')
@@ -157,8 +172,10 @@ def main():
         if a.project:
             p.error('--project chỉ dùng với --scope project')
         base = Path.home().resolve()
-    dest = destination(base, a.skill, a.agent)
-    for path in [dest.parent.parent, dest.parent, dest]:
+    dest = destination(base, a.skill, a.agent, a.scope)
+    for path in (dest, *dest.parents):
+        if path == base:
+            break
         if path.is_symlink():
             raise ValueError('Từ chối đích symlink: ' + str(path))
     print(f"{a.action}: {dest}\nAgent: {a.agent}\nNguồn tham chiếu: {spec['repository']}")
@@ -166,8 +183,14 @@ def main():
         print(f"Skill upstream — commit: {spec['commit']}\nSHA256: {spec['archive_sha256']}")
     else:
         print('Skill hướng dẫn do toolkit tạo; chưa cài runtime/dependency hoặc kết nối MCP.')
+    if a.scope == 'project' and a.agent in ('codex', 'antigravity'):
+        print('Thư mục project dùng chung cho Codex, Antigravity và Gemini CLI.')
     if spec.get('notice'):
         print('Lưu ý: ' + spec['notice'])
+    gitignore = base / '.gitignore' if a.action == 'install' and a.scope == 'project' else None
+    if gitignore is not None:
+        rule = '/' + dest.relative_to(base).as_posix() + '/'
+        print(f'Git ignore: {gitignore} → {rule}')
     if a.action == 'install':
         if os.path.lexists(dest):
             raise ValueError('Đích đã tồn tại; không ghi đè')
@@ -206,6 +229,12 @@ def main():
         if os.path.lexists(dest):
             raise ValueError('Đích vừa được tạo bởi tiến trình khác; dừng')
         stage.rename(dest)
+        if gitignore is not None:
+            try:
+                add_gitignore_rule(gitignore, rule)
+            except (OSError, ValueError):
+                dest.rename(stage)
+                raise
     print('Đã cài skill. Không có script upstream hoặc dependency installer nào được chạy.')
 
 

@@ -1,6 +1,6 @@
 # ai-agent-toolkit · v0.1.0
 
-Quản lý **16 skill** cho **Codex, Claude Code và Gemini CLI**, gồm 6 snapshot upstream và 10 skill hướng dẫn do toolkit biên soạn. Cài/gỡ mặc định dry-run và hỏi xác nhận khi dùng `--apply`.
+Quản lý **16 skill** cho **Codex, Claude Code, Gemini CLI và Antigravity**, gồm 6 snapshot upstream và 10 skill hướng dẫn do toolkit biên soạn. Cài/gỡ mặc định dry-run và hỏi xác nhận khi dùng `--apply`.
 
 **Cài skill là thêm hướng dẫn cho agent. Không đồng nghĩa đã cài thư viện npm/Python, ứng dụng Blender, model rembg hoặc đã kết nối MCP.** Các bước runtime vẫn nằm trong `cagent info <id>` và skill đã cài.
 
@@ -23,6 +23,17 @@ cagent
 
 Giữ thư mục clone vì lệnh trỏ vào đây. `./install.sh --dry-run` chỉ xem trước. Chạy lại không thêm PATH trùng và không ghi đè lệnh khác. Installer này không cài skill nào.
 
+## Lệnh thường dùng
+
+```bash
+cagent list
+cagent info ui-ux-pro-max
+cagent install ui-ux-pro-max --apply
+cagent uninstall ui-ux-pro-max --apply
+```
+
+Các lệnh trên dùng Codex và project hiện tại. Gõ `cagent` để xem ví dụ ngay trong Terminal. Bỏ `--apply` để xem trước, hoặc giữ và gõ `INSTALL` hay `UNINSTALL` để xác nhận.
+
 ## Xem nhóm và trạng thái
 
 ```bash
@@ -35,7 +46,7 @@ cagent info astryx --agent claude
 `list` chia bốn nhóm, phân biệt:
 
 - **Nguồn skill**: `upstream` là skill nguồn đã khóa commit/hash; `toolkit guide` là skill hướng dẫn do ai-agent-toolkit biên soạn, không phải skill chính thức của thư viện/MCP.
-- **Khả năng cài/gỡ**: cả 16 mục đều cài/gỡ được dưới dạng skill cho cả ba agent.
+- **Khả năng cài/gỡ**: cả 16 mục đều cài/gỡ được dưới dạng skill cho cả bốn agent.
 - **Trạng thái**: `chưa cài`, `đã cài`, `đã cài, đã sửa`, `có sẵn ngoài toolkit` hoặc `có qua .agents`. Đây là trạng thái trong thư mục agent/scope được in ở đầu, không phải toàn bộ plugin hoặc skill đã đổi tên trong ứng dụng.
 
 `info` hiện mô tả ngắn, nguồn, loại skill sẽ cài, đích, trạng thái, giới hạn và lệnh mẫu.
@@ -61,7 +72,7 @@ cagent info astryx --agent claude
 
 ## Cài/gỡ cho project hiện tại
 
-Chạy tại thư mục gốc project. Nếu không truyền `--agent`, mặc định là `codex` để tương thích lệnh cũ.
+Chạy tại thư mục gốc project. Khi cài thật, cagent thêm đường dẫn chính xác của skill (ví dụ `/.agents/skills/remotion/`) vào `.gitignore`, giữ nguyên nội dung cũ và tránh thêm trùng. Gỡ skill giữ lại dòng ignore để dùng khi cài lại. Cài global và dry-run không sửa `.gitignore`. Các file đã được Git theo dõi vẫn được theo dõi. Nếu không truyền `--agent`, mặc định là `codex` để tương thích lệnh cũ.
 
 ```bash
 cd /đường/dẫn/project
@@ -88,23 +99,27 @@ Skill toolkit guide như `astryx` tạo **SKILL.md thật** cho agent với mô 
 ## Cài/gỡ global
 
 ```bash
-cagent install motion --agent claude --global --apply
-cagent install three-js --agent gemini --global --apply
-cagent install remotion --agent codex --global --apply
+cagent install ui-ux-pro-max --agent codex --global --apply
+cagent uninstall ui-ux-pro-max --agent codex --global --apply
 
-cagent list --agent claude --global
-cagent uninstall motion --agent claude --global --apply
+cagent install ui-ux-pro-max --agent antigravity --global --apply
+cagent uninstall ui-ux-pro-max --agent antigravity --global --apply
 ```
+
+Dùng `--agent claude` hoặc `--agent gemini` cho Claude Code hoặc Gemini CLI. Ví dụ, `cagent list --agent antigravity --global` xem trạng thái skill global của Antigravity.
 
 | Agent | Project | Global |
 |---|---|---|
 | Codex | `<project>/.agents/skills/<id>` | `~/.agents/skills/<id>` |
 | Claude Code | `<project>/.claude/skills/<id>` | `~/.claude/skills/<id>` |
+| Antigravity | `<project>/.agents/skills/<id>` | `~/.gemini/config/skills/<id>` |
 | Gemini CLI | `<project>/.gemini/skills/<id>` | `~/.gemini/skills/<id>` |
 
-Gemini còn đọc `.agents/skills`, ưu tiên hơn `.gemini/skills` ở cùng scope. Nếu skill cùng ID đã có ở `.agents`, toolkit báo bản dùng chung và chặn tạo bản Gemini trùng. Gỡ bản dùng chung cần chọn `--agent codex` rõ ràng; gỡ có thể ảnh hưởng cả Codex và Gemini.
+Ở cấp project, Codex và Antigravity dùng cùng bản trong `.agents/skills/`. Cài một lần là đủ và gỡ qua một trong hai lựa chọn sẽ xóa bản dùng chung. Ở global, chúng có hai đích riêng theo [tài liệu Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) và [tài liệu Antigravity](https://antigravity.google/docs/skills/#skills-by-surface). Antigravity dùng nội dung snapshot dành cho thư mục `.agents`.
 
-Mở phiên agent mới hoặc reload skills theo ứng dụng sau khi cài. Workspace trust/consent của agent vẫn có hiệu lực. Bộ cài đã kiểm tra file và đường dẫn; chưa kiểm chứng việc kích hoạt và thực thi trong cả ba ứng dụng thật.
+Gemini còn đọc `.agents/skills`, ưu tiên hơn `.gemini/skills` ở cùng scope. Nếu skill cùng ID đã có ở `.agents`, toolkit báo bản dùng chung và chặn tạo bản Gemini trùng. Để gỡ bản dùng chung, chọn Codex hoặc Antigravity ở cấp project, hoặc Codex ở cấp global. Gemini cũng sẽ mất bản skill dùng chung đó.
+
+Mở phiên agent mới hoặc reload skills theo ứng dụng sau khi cài. Workspace trust/consent của agent vẫn có hiệu lực. Bộ cài đã kiểm tra file và đường dẫn; chưa kiểm chứng việc kích hoạt và thực thi trong cả bốn ứng dụng thật.
 
 ## Nguồn và an toàn dữ liệu
 
@@ -131,4 +146,4 @@ python3 scripts/check-catalog.py
 python3 scripts/check-demo.py
 ```
 
-Kiểm tra catalog bao phủ 16 skill × 3 agent × 2 scope bằng archive tổng hợp và thư mục tạm. `check-demo.py` tải snapshot UI UX Pro Max thật một lần; không chạy code upstream hoặc ghi vào cấu hình agent thật. Xem `VERIFICATION.md` để phân biệt kiểm tra file, kiểm tra archive và những phần chưa được thử trong ứng dụng.
+Kiểm tra catalog bao phủ 16 skill × 4 agent × 2 scope bằng archive tổng hợp và thư mục tạm. `check-demo.py` tải snapshot UI UX Pro Max thật một lần; không chạy code upstream hoặc ghi vào cấu hình agent thật. Xem `VERIFICATION.md` để phân biệt kiểm tra file, kiểm tra archive và những phần chưa được thử trong ứng dụng.
