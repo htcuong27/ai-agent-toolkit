@@ -17,6 +17,8 @@ def main():
   cagent list
   cagent info impeccable
   cagent info astryx
+  cagent info remotion
+  cagent info blender-mcp
 
   # Project: chạy tại thư mục gốc project
   cagent install ui-ux-pro-max

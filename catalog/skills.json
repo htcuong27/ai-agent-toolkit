@@ -119,6 +119,116 @@
       "guide": "Đọc README upstream và hướng dẫn MCP của client đang dùng.\nPackage: figma-developer-mcp\nLệnh server: npx -y figma-developer-mcp --stdio\nĐặt FIGMA_API_KEY qua môi trường riêng của server; không dán token vào repo hoặc command history. Review/chọn phiên bản package trước khi chạy. Cấu hình JSON trong upstream không dùng trực tiếp cho Codex TOML. Cần cấu hình client và kiểm tra kết nối với file Figma có quyền truy cập.\nNếu muốn MCP chính thức của Figma: https://developers.figma.com/docs/figma-mcp-server/",
       "verified_on": "2026-12-10",
       "description": "Server MCP đưa dữ liệu bố cục và thiết kế Figma cho agent để dựng UI; hướng dẫn cài package server và kết nối bằng token Figma."
+    },
+    {
+      "id": "remotion",
+      "kind": "skill",
+      "install_mode": "snapshot",
+      "agents": [
+        "codex"
+      ],
+      "repository": "https://github.com/remotion-dev/skills",
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "archive_sha256": "d8d854701299275e9e450b049fd9e8cd09832e0824058e4beba36a32ac46ff95",
+      "source_path": "skills/remotion-best-practices",
+      "license": "not-specified-in-snapshot",
+      "docs": "https://www.remotion.dev/docs/agents/skills",
+      "description": "Giúp agent tạo video bằng React với Remotion, từ bố cục và chuyển động tới render; cài skill tổng hợp cùng tài liệu tham chiếu, chưa cài công cụ render.",
+      "notice": "Copy skill remotion-best-practices cùng các reference đi kèm vào .agents/skills/remotion; không tạo project hoặc cài npm. Render cần project Remotion, Node, browser và tài nguyên phù hợp. FPS là cấu hình video; tốc độ render phụ thuộc máy. Repo skill không kèm LICENSE tại snapshot này; điều khoản Remotion runtime xem tài liệu upstream.",
+      "guide": "Để tạo project video mới trong thư mục cha phù hợp, review rồi chạy thủ công:\n  npx create-video@latest\nTrong project Remotion đã có CLI:\n  npx remotion studio\n  npx remotion compositions\nChọn composition và output để render theo tài liệu: https://www.remotion.dev/docs/render\nCagent chỉ cài skill, không tự chạy các lệnh này.",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "id": "manim",
+      "kind": "python-library",
+      "install_mode": "guide",
+      "agents": [],
+      "repository": "https://github.com/ManimCommunity/manim",
+      "docs": "https://docs.manim.community/en/stable/installation/uv.html",
+      "description": "Thư viện Python tạo video giải thích bằng hình học, công thức, sơ đồ và đồ thị chuyển động; hướng dẫn cài Manim Community trong môi trường project.",
+      "notice": "Đây là Manim Community, khác bản manim của 3Blue1Brown. Cần uv/Python và dependency native; biểu thức LaTeX có thể cần cài TeX riêng.",
+      "guide": "macOS, nếu chưa có dependency native (cần Homebrew):\n  brew install cairo pkg-config\nTrong project Python đã có pyproject.toml:\n  uv add manim\n  uv run manim checkhealth\nProject mới: dùng uv init trong thư mục riêng trước khi uv add. Có scene.py thì render scene tên Demo:\n  uv run manim -pql scene.py Demo\nCagent không chạy Homebrew/uv hoặc sửa môi trường Python.",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "id": "motion",
+      "kind": "js-library",
+      "install_mode": "guide",
+      "agents": [],
+      "repository": "https://github.com/motiondivision/motion",
+      "docs": "https://motion.dev/docs/react-installation",
+      "description": "Thư viện animation cho web với spring, layout và tương tác kéo/chạm; hướng dẫn cài package motion vào project, dùng React qua motion/react.",
+      "notice": "Package này là thư viện Motion, không phải skill. Chọn hướng dẫn React/JavaScript/Vue phù hợp với app; không cài global.",
+      "guide": "Ví dụ trong project React tương thích:\n  npm install motion\nTrong code dùng: import { motion } from \"motion/react\"\nVới Next.js App Router, làm theo hướng dẫn client component trong docs. Dùng JavaScript thuần: https://motion.dev/docs/quick-start\nCagent không tự sửa component hay package.json.",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "id": "gsap",
+      "kind": "skill",
+      "install_mode": "snapshot",
+      "agents": [
+        "codex"
+      ],
+      "repository": "https://github.com/greensock/gsap-skills",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "archive_sha256": "0299ed40033cdeba00beeed2be393e943f27cb311880b35f6638d813917bc7ef",
+      "source_path": "skills/gsap-core",
+      "license": "MIT",
+      "docs": "https://github.com/greensock/gsap-skills#readme",
+      "description": "Giúp agent viết animation bằng GSAP: tween, easing, stagger và responsive; cài skill GSAP Core chính thức, thư viện runtime cài riêng.",
+      "notice": "Chỉ copy gsap-core vào .agents/skills/gsap; chưa cài các skill timeline, ScrollTrigger, plugins, React và chưa cài package gsap. Muốn bộ skill đầy đủ, xem README upstream; không báo đã cài toàn bộ bộ skill.",
+      "guide": "Thư viện dùng trong project, review rồi chạy thủ công:\n  npm install gsap\nVới React, có thể cần:\n  npm install @gsap/react\nCác skill chuyên sâu khác xem README upstream; runtime docs: https://gsap.com/docs/v3/\nCagent không chạy npm hoặc tự chọn framework.",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "id": "excalidraw",
+      "kind": "canvas-app",
+      "install_mode": "guide",
+      "agents": [],
+      "repository": "https://github.com/excalidraw/excalidraw",
+      "docs": "https://docs.excalidraw.com/docs/@excalidraw/excalidraw/installation",
+      "description": "Bảng vẽ sơ đồ và wireframe phong cách nét tay; có thể dùng web app hoặc nhúng component Excalidraw vào ứng dụng React.",
+      "notice": "Ứng dụng/component canvas, không phải skill. Nhúng vào app cần React và cấu hình CSS, assets, client rendering theo docs.",
+      "guide": "Dùng trực tiếp không cần cài: https://excalidraw.com\nNhúng vào project React tương thích:\n  npm install @excalidraw/excalidraw\nReact/react-dom là peer dependency; review phiên bản hiện tại trước khi bổ sung. Sau đó import component và stylesheet theo tài liệu. Cagent không dựng app hoặc sửa source.",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "id": "three-js",
+      "kind": "js-library",
+      "install_mode": "guide",
+      "agents": [],
+      "repository": "https://github.com/mrdoob/three.js",
+      "docs": "https://threejs.org/manual/en/installation.html",
+      "description": "Thư viện JavaScript dựng cảnh 3D tương tác trong trình duyệt với camera, ánh sáng, vật liệu và shader; hướng dẫn cài package three vào project web.",
+      "notice": "Thư viện runtime, không phải skill. Cần app web và build/dev server phù hợp; hiệu năng tùy cảnh, GPU và thiết bị.",
+      "guide": "Trong project web đã có công cụ build:\n  npm install three\nTrong code dùng: import * as THREE from \"three\"\nLàm theo tài liệu để tạo scene, camera, renderer và render loop. Không cần thêm một build tool mới nếu project đã có. Cagent không dựng scene hoặc cài GPU driver.",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "id": "blender-mcp",
+      "kind": "mcp",
+      "install_mode": "guide",
+      "agents": [
+        "codex"
+      ],
+      "repository": "https://github.com/ahujasid/mcp-for-blender",
+      "docs": "https://github.com/ahujasid/mcp-for-blender#readme",
+      "description": "Kết nối agent với Blender để thao tác scene, vật thể và render 3D; hướng dẫn cài server MCP và add-on Blender của cộng đồng.",
+      "notice": "Không thuộc Blender Foundation, không gắn riêng với Gemini. Cần Blender, uv/uvx và add-on; server có thể thao tác scene/chạy Python. Xem chính sách telemetry upstream.",
+      "guide": "Review package và chọn phiên bản trước khi chạy thủ công:\n  uvx --python 3.11 mcp-for-blender install-addon\nMở Blender, bật add-on và kết nối theo README. Server STDIO:\n  uvx --python 3.11 mcp-for-blender\nTắt telemetry bằng môi trường DISABLE_TELEMETRY=true của server. Cấu hình server theo client MCP; với app mở từ Dock có thể cần đường dẫn uvx đầy đủ. Cagent không cài add-on hoặc sửa cấu hình MCP.",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "id": "rembg",
+      "kind": "python-tool",
+      "install_mode": "guide",
+      "agents": [],
+      "repository": "https://github.com/danielgatis/rembg",
+      "docs": "https://github.com/danielgatis/rembg#installation",
+      "description": "Công cụ Python tách nền ảnh sản phẩm hoặc nhân vật bằng model segmentation; hướng dẫn cài thư viện và CLI rembg với backend CPU.",
+      "notice": "Cần môi trường Python tương thích và onnxruntime; lần dùng đầu có thể tải model. Chất lượng tùy ảnh/model; kiểm tra điều khoản của model được chọn.",
+      "guide": "Trong project Python đã có pyproject.toml:\n  uv add \"rembg[cpu,cli]\"\n  uv run rembg i input.png output.png\nNếu chỉ cần CLI độc lập:\n  uv tool install \"rembg[cpu,cli]\"\n  rembg i input.png output.png\nChọn một cách cài phù hợp. Backend CPU phù hợp làm điểm bắt đầu trên Mac; không tự cài CUDA/GPU. Cagent không tải model hoặc sửa ảnh.",
+      "verified_on": "2026-12-10"
     }
   ]
 }

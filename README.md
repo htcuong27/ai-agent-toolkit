@@ -4,7 +4,7 @@ Demo quản lý skill trong private repository `htcuong27/ai-agent-toolkit`. Ch�
 
 ## Phạm vi
 
-Catalog có đủ **8 mục** trong danh sách ban đầu. Bốn skill hỗ trợ cài/gỡ snapshot cho **Codex**; bốn mục thư viện/MCP có hướng dẫn thiết lập theo project. `configs/claude` và `configs/gemini` chưa hỗ trợ cài. Cần macOS, Bash và Python 3.9+ (`python3 --version`); cài thật cần HTTPS tới GitHub. Không cần npm, npx hoặc thư viện Python ngoài.
+Catalog có đủ **16 mục** từ các nhóm UI, Motion/FX, 3D/Canvas và ảnh. Sáu mục hỗ trợ cài/gỡ snapshot skill cho **Codex**; mười mục thư viện/ứng dụng/MCP có hướng dẫn thiết lập theo project. `configs/claude` và `configs/gemini` chưa hỗ trợ cài. Cần macOS, Bash và Python 3.9+ (`python3 --version`); cài thật cần HTTPS tới GitHub. Không cần npm, npx hoặc thư viện Python ngoài.
 
 ## Clone và cài lệnh một lần
 
@@ -43,8 +43,16 @@ cagent info astryx
 | `tailwind-css` | CSS framework | Hướng dẫn theo framework; có ví dụ Vite |
 | `magic-ui` | Registry component | Hướng dẫn shadcn init/add theo component |
 | `figma-context-mcp` | Framelink MCP của GLips | Hướng dẫn package, token và cấu hình client |
+| `remotion` | Skill tổng hợp về video React | Cài/gỡ skill cùng reference; runtime cài riêng |
+| `manim` | Manim Community cho video giải thích | Hướng dẫn uv và dependency macOS |
+| `motion` | Animation web, spring và gestures | Hướng dẫn cài package motion |
+| `gsap` | Skill GSAP Core chính thức | Cài/gỡ Core; các skill chuyên sâu/runtime cài riêng |
+| `excalidraw` | Canvas sơ đồ nét tay | Web app hoặc hướng dẫn nhúng React |
+| `three-js` | Thư viện 3D trong trình duyệt | Hướng dẫn cài package three |
+| `blender-mcp` | MCP for Blender của cộng đồng | Hướng dẫn server, add-on và kết nối client |
+| `rembg` | Tách nền ảnh bằng Python | Hướng dẫn CLI/thư viện với CPU backend |
 
-`cagent info <id>` hiện mô tả ngắn về công dụng và nội dung sẽ cài ngay đầu kết quả, sau đó là nguồn, tài liệu, điều kiện và lệnh mẫu cho mọi mục. Với bốn mục hướng dẫn, `cagent install <id>` chỉ in hướng dẫn; `--apply` và uninstall bị từ chối để không báo cài thành công giả. Không tự sửa dependency, source hoặc cấu hình MCP của project.
+`cagent info <id>` hiện mô tả ngắn về công dụng và nội dung sẽ cài ngay đầu kết quả, sau đó là nguồn, tài liệu, điều kiện và lệnh mẫu cho mọi mục. Với mười mục hướng dẫn, `cagent install <id>` chỉ in hướng dẫn; `--apply` và uninstall bị từ chối để không báo cài thành công giả. Không tự sửa dependency, source hoặc cấu hình MCP của project.
 
 ```bash
 cagent install impeccable --apply
@@ -63,6 +71,28 @@ cagent info figma-context-mcp
 ```
 
 Các lệnh npm/npx trong hướng dẫn là ví dụ thủ công từ nguồn upstream, không thuộc cơ chế cài snapshot đã khóa của cagent. Review source và chọn phiên bản package trước khi chạy. Thiết lập project và MCP vẫn cần kiểm tra trong ứng dụng thực tế.
+
+## Motion, 3D và ảnh — lệnh mẫu
+
+```bash
+cagent info remotion
+cagent install remotion --apply
+cagent info gsap
+cagent install gsap --apply
+```
+
+`remotion` copy skill tổng hợp `remotion-best-practices` với toàn bộ reference trong thư mục upstream đó vào `.agents/skills/remotion`; chưa tạo project hay cài Remotion runtime. `gsap` copy **GSAP Core** vào `.agents/skills/gsap`; chưa cài các skill timeline, ScrollTrigger, React, plugins hoặc package `gsap`. Thêm `--global` nếu muốn cài skill dùng chung.
+
+```bash
+cagent info manim
+cagent info motion
+cagent info excalidraw
+cagent info three-js
+cagent info blender-mcp
+cagent info rembg
+```
+
+Các mục trên cung cấp hướng dẫn, không tự cài Homebrew/npm/uv, add-on Blender, tải model hoặc sửa cấu hình MCP. Blender MCP là dự án cộng đồng `ahujasid/mcp-for-blender`, không thuộc Blender Foundation; không yêu cầu một model Gemini cụ thể. `manim` ở đây là bản Community; `rembg` có thể tải model khi sử dụng lần đầu. Các điều kiện này hiện trong `info` trước lệnh mẫu.
 
 ## Lệnh mẫu để copy/paste
 
@@ -103,7 +133,7 @@ cagent uninstall ui-ux-pro-max          # xem trước gỡ
 cagent uninstall ui-ux-pro-max --apply  # gõ UNINSTALL để gỡ
 ```
 
-Project đích là **thư mục hiện tại**, không tự tìm gốc Git. Thêm `--global` khi muốn cài/gỡ skill cho mọi project. `cagent list` đọc catalog local, không cần mạng; hiện có 8 mục với loại và chế độ cài hiển thị rõ.
+Project đích là **thư mục hiện tại**, không tự tìm gốc Git. Thêm `--global` khi muốn cài/gỡ skill cho mọi project. `cagent list` đọc catalog local, không cần mạng; hiện có 16 mục với loại và chế độ cài hiển thị rõ.
 
 Skill global dùng `~/.agents/skills/ui-ux-pro-max`, project dùng `<project>/.agents/skills/ui-ux-pro-max`. Kiểm tra skill trùng trong `~/.codex/skills` trước khi cài global. Sau khi cài, mở phiên Codex mới; chưa kiểm tra Codex tự nạp skill trong phiên thật.
 

@@ -19,6 +19,8 @@ SOURCES = {
     'impeccable': ('pbakaus/impeccable', '.agents/skills/impeccable'),
     'hallmark': ('Nutlope/hallmark', 'skills/hallmark'),
     'shadcn': ('shadcn-ui/ui', 'skills/shadcn'),
+    'remotion': ('remotion-dev/skills', 'skills/remotion-best-practices'),
+    'gsap': ('greensock/gsap-skills', 'skills/gsap-core'),
 }
 
 def digest(data):

@@ -34,3 +34,11 @@ Chưa kiểm tra: Codex tự nhận và dùng skill trong phiên thật; cài gl
 - PASS: thư viện/MCP chỉ in hướng dẫn; --apply bị chặn; không sửa project.
 - PASS: kiểm tra setup command và hồi quy UI UX Pro Max.
 - Chưa kiểm tra: agent thực sự dùng các skill mới, engine/hook Impeccable, kiểm tra browser Hallmark, component shadcn, npm/init Astryx/Tailwind/Magic UI, token và kết nối Figma. Bốn mục thư viện/MCP chưa có tự động cài/gỡ.
+
+## Motion/FX, 3D/Canvas và ảnh — catalog 16 mục
+
+- PASS: 16 mục có mô tả, nguồn, docs và info; 6 đường snapshot, 10 đường hướng dẫn.
+- PASS: kiểm tra tự động dùng archive tổng hợp cho cả 6 skill: cài/gỡ, executable bit, giữ file người dùng, từ chối hash sai; các hướng dẫn không áp dụng thay đổi.
+- PASS: tải archive thật theo commit Remotion/GSAP, hash khớp catalog; cài/gỡ tại project tạm bằng archive đã tải. Reference remotion-create/remotion-render và LICENSE GSAP được giữ.
+- PASS: kiểm tra đăng ký command, help/list và shell syntax.
+- Chưa kiểm tra: render video/scene, agent dùng skill, thư viện npm/Python, model rembg, kết nối và add-on Blender. Không cài dependency, model hoặc skill vào global/project thật. GSAP chỉ cài Core; Remotion skill không đồng nghĩa runtime.

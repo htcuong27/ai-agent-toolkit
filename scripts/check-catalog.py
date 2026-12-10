@@ -15,8 +15,8 @@ from unittest.mock import patch
 
 root = Path(__file__).resolve().parents[1]
 catalog = json.loads((root / 'catalog/skills.json').read_text())
-assert len(catalog['skills']) == 8
-assert len({x['id'] for x in catalog['skills']}) == 8
+assert len(catalog['skills']) == 16
+assert len({x['id'] for x in catalog['skills']}) == 16
 spec = importlib.util.spec_from_file_location('installer', root / 'scripts/skill.py')
 installer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(installer)
@@ -99,4 +99,4 @@ with tempfile.TemporaryDirectory() as tmp:
             assert not dest.exists()
     assert not list(home.iterdir())
     assert not list((project / '.agents/skills').iterdir())
-print('PASS: 8 catalog routes; 4 skill installs/uninstalls, executable permissions and digest rejection; 4 guided routes never apply.')
+print('PASS: 16 catalog routes; 6 skill installs/uninstalls, executable permissions and digest rejection; 10 guided routes never apply.')
