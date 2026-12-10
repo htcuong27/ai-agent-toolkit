@@ -10,7 +10,27 @@ ROOT = Path(__file__).resolve().parent
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Cài skill Codex cho project hiện tại; mặc định dry-run.')
+    parser = argparse.ArgumentParser(
+        description='Cài skill Codex cho project hiện tại; mặc định dry-run.',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""Ví dụ — copy/paste:
+  cagent list
+
+  # Project: chạy tại thư mục gốc project
+  cagent install ui-ux-pro-max
+  cagent install ui-ux-pro-max --apply
+
+  # Global: dùng chung cho mọi project
+  cagent install ui-ux-pro-max --global
+  cagent install ui-ux-pro-max --global --apply
+
+  # Gỡ skill
+  cagent uninstall ui-ux-pro-max --apply
+  cagent uninstall ui-ux-pro-max --global --apply
+
+Không có --apply: chỉ xem trước, không thay đổi file.
+Có --apply: gõ INSTALL hoặc UNINSTALL để xác nhận.
+Hướng dẫn: https://github.com/htcuong27/ai-agent-toolkit#readme""")
     commands = parser.add_subparsers(dest='command', required=True)
     commands.add_parser('list', help='Liệt kê skill có thể cài')
     for action in ('install', 'uninstall'):
@@ -18,6 +38,9 @@ def main():
         command.add_argument('skill', help='ID từ cagent list')
         command.add_argument('--global', dest='global_scope', action='store_true', help='Dùng cho mọi project')
         command.add_argument('--apply', action='store_true', help='Thực hiện sau khi xác nhận')
+    if len(sys.argv) == 1:
+        parser.print_help()
+        return 0
     args = parser.parse_args()
     catalog = json.loads((ROOT / 'catalog/skills.json').read_text())
     if args.command == 'list':

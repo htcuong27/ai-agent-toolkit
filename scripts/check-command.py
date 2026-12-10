@@ -35,10 +35,14 @@ with tempfile.TemporaryDirectory() as tmp:
     env['PATH'] = str(link.parent) + os.pathsep + env['PATH']
     project = base / 'project'
     project.mkdir()
-    for args in [('list',), ('install', 'ui-ux-pro-max')]:
+    for args in [(), ('--help',), ('list',), ('install', 'ui-ux-pro-max')]:
         r = subprocess.run(['cagent', *args], cwd=project, env=env, capture_output=True, text=True)
         assert r.returncode == 0, r.stderr
         assert 'ui-ux-pro-max' in r.stdout
+        if args in [(), ('--help',)]:
+            assert 'cagent install ui-ux-pro-max --global --apply' in r.stdout
+            assert 'cagent uninstall ui-ux-pro-max --apply' in r.stdout
+            assert 'chỉ xem trước' in r.stdout
     assert not list(project.iterdir())
     link.unlink()
     link.write_text('another command')

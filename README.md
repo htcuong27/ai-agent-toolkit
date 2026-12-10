@@ -25,7 +25,35 @@ cagent list
 
 Xem trước thiết lập: `./install.sh --dry-run`. Chạy lại an toàn nếu symlink đã trỏ đúng clone; từ chối ghi đè lệnh khác. Giữ nguyên thư mục clone vì `cagent` trỏ vào đây. `install.sh` chỉ đăng ký lệnh, không cài skill.
 
-## Dùng trong project
+## Lệnh mẫu để copy/paste
+
+Gõ `cagent` hoặc `cagent --help` để xem hướng dẫn và ví dụ ngay trong Terminal:
+
+```bash
+cagent
+```
+
+### Cài global — dùng chung mọi project
+
+Xem trước:
+
+```bash
+cagent install ui-ux-pro-max --global
+```
+
+Cài thật (gõ `INSTALL`):
+
+```bash
+cagent install ui-ux-pro-max --global --apply
+```
+
+Gỡ global (gõ `UNINSTALL`):
+
+```bash
+cagent uninstall ui-ux-pro-max --global --apply
+```
+
+### Cài cho project hiện tại
 
 ```bash
 cd /đường/dẫn/project
