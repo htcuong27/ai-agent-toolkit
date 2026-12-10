@@ -1,1 +1,1 @@
-Reserved — chưa hỗ trợ trong v0.1.0. Không có script cài hoặc thay đổi cấu hình agent này.
+Gemini CLI: project `.gemini/skills/<id>`, global `~/.gemini/skills/<id>`. Dùng `cagent install <id> --agent gemini --apply` hoặc uninstall cùng lựa chọn. Hỗ trợ 16 mục; Impeccable dùng native build `.gemini`. Gemini ưu tiên bản `.agents/skills` cùng scope, vì vậy toolkit không tạo bản Gemini trùng khi đã có bản dùng chung. Không sửa settings.json, cấu hình trust hoặc MCP; chưa kiểm chứng kích hoạt skill trong Gemini thật. Nguồn: https://geminicli.com/docs/cli/skills/

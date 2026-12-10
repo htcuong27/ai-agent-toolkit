@@ -1,1 +1,1 @@
-Reserved — chưa hỗ trợ trong v0.1.0. Không có script cài hoặc thay đổi cấu hình agent này.
+Claude Code: project `.claude/skills/<id>`, global `~/.claude/skills/<id>`. Dùng `cagent install <id> --agent claude --apply` hoặc uninstall cùng lựa chọn. Hỗ trợ 16 mục: 6 snapshot upstream, 10 skill hướng dẫn do toolkit tạo. Impeccable dùng native build `.claude`. Không sửa settings.json, không cài hook/subagent/runtime. Kiểm tra đích/manifest không đồng nghĩa đã kiểm chứng kích hoạt skill trong Claude thật. Nguồn: https://code.claude.com/docs/en/skills

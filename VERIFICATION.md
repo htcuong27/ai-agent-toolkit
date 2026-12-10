@@ -42,3 +42,12 @@ Chưa kiểm tra: Codex tự nhận và dùng skill trong phiên thật; cài gl
 - PASS: tải archive thật theo commit Remotion/GSAP, hash khớp catalog; cài/gỡ tại project tạm bằng archive đã tải. Reference remotion-create/remotion-render và LICENSE GSAP được giữ.
 - PASS: kiểm tra đăng ký command, help/list và shell syntax.
 - Chưa kiểm tra: render video/scene, agent dùng skill, thư viện npm/Python, model rembg, kết nối và add-on Blender. Không cài dependency, model hoặc skill vào global/project thật. GSAP chỉ cài Core; Remotion skill không đồng nghĩa runtime.
+
+## Cài/gỡ cho ba agent và trạng thái riêng
+
+- PASS: 16 mục × Codex/Claude Code/Gemini CLI × project/global (96 tổ hợp) bằng archive tổng hợp/thư mục tạm; dry-run, hủy, cài, gỡ, chặn ghi đè, bảo vệ file người dùng và từ chối hash sai.
+- PASS: status phân biệt chưa cài/đã cài/đã sửa, hiển thị nguồn skill; Gemini nhận đích dùng chung .agents và chặn tạo bản trùng.
+- PASS: 6 archive thật đã tải theo commit/hash catalog, cài/gỡ cho cả 3 agent (18 tổ hợp). Impeccable dùng native variant .agents/.claude/.gemini; UI UX Pro Max giữ nội dung và chuyển đường dẫn khi có; reference Remotion giữ nguyên. Không chạy mã upstream.
+- PASS: 10 skill hướng dẫn toolkit được tạo thành SKILL.md, vượt quick_validate (YAML/name/description/body). PyYAML chỉ dùng trong môi trường uv tạm để chạy validator, không thêm dependency cho toolkit.
+- PASS: hồi quy đăng ký cagent, menu/script cũ, UI UX Pro Max archive thật và shell syntax.
+- Chưa kiểm chứng: tự nạp, kích hoạt và thực thi trong ứng dụng Codex/Claude/Gemini thật; runtime npm/Python, engine/hook, model hay kết nối MCP. Các mục trước đây chỉ hướng dẫn nay cài/gỡ skill hướng dẫn toolkit, không cài/gỡ runtime. Không ghi skill vào cấu hình agent thật.

@@ -4,7 +4,9 @@
     {
       "id": "ui-ux-pro-max",
       "agents": [
-        "codex"
+        "codex",
+        "claude",
+        "gemini"
       ],
       "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "commit": "9ea32acb021f2a8cc1389cc941f9219c75d16e8e",
@@ -22,7 +24,9 @@
     {
       "id": "impeccable",
       "agents": [
-        "codex"
+        "codex",
+        "claude",
+        "gemini"
       ],
       "kind": "skill",
       "install_mode": "snapshot",
@@ -33,14 +37,16 @@
       "license": "Apache-2.0",
       "verified_on": "2026-12-10",
       "docs": "https://github.com/pbakaus/impeccable#readme",
-      "notice": "Chỉ copy skill Codex; không cài hook hoặc subagent. Khi dùng, launcher có thể tải/chạy engine và skill có thể gọi dịch vụ upstream. Cài snapshot chưa xác minh engine hoặc telemetry lúc sử dụng.",
+      "notice": "Copy variant của agent đã chọn; không cài hook hoặc subagent. Khi dùng, launcher có thể tải/chạy engine và skill có thể gọi dịch vụ upstream. Cài snapshot chưa xác minh engine hoặc telemetry lúc sử dụng.",
       "description": "Giúp agent đánh giá và tinh chỉnh typography, màu sắc, bố cục; cài skill cùng tài liệu và launcher kiểm tra UI.",
       "group": "Design Skills"
     },
     {
       "id": "hallmark",
       "agents": [
-        "codex"
+        "codex",
+        "claude",
+        "gemini"
       ],
       "kind": "skill",
       "install_mode": "snapshot",
@@ -58,8 +64,12 @@
     {
       "id": "astryx",
       "kind": "design-system",
-      "install_mode": "guide",
-      "agents": [],
+      "install_mode": "guide-skill",
+      "agents": [
+        "codex",
+        "claude",
+        "gemini"
+      ],
       "repository": "https://github.com/meta/astryx",
       "docs": "https://github.com/meta/astryx#getting-started",
       "notice": "Design system của Meta, không phải skill độc lập. Cần React 19+; CLI cần Node 22.13+. init có thể sửa AGENTS.md/CLAUDE.md.",
@@ -71,7 +81,9 @@
     {
       "id": "shadcn",
       "agents": [
-        "codex"
+        "codex",
+        "claude",
+        "gemini"
       ],
       "kind": "skill",
       "install_mode": "snapshot",
@@ -90,8 +102,12 @@
     {
       "id": "tailwind-css",
       "kind": "css-library",
-      "install_mode": "guide",
-      "agents": [],
+      "install_mode": "guide-skill",
+      "agents": [
+        "codex",
+        "claude",
+        "gemini"
+      ],
       "repository": "https://github.com/tailwindlabs/tailwindcss",
       "docs": "https://tailwindcss.com/docs/installation",
       "notice": "CSS framework, không phải skill. Chọn đúng hướng dẫn cho Vite/Next.js/PostCSS; không cài global.",
@@ -103,8 +119,12 @@
     {
       "id": "magic-ui",
       "kind": "ui-registry",
-      "install_mode": "guide",
-      "agents": [],
+      "install_mode": "guide-skill",
+      "agents": [
+        "codex",
+        "claude",
+        "gemini"
+      ],
       "repository": "https://github.com/magicuidesign/magicui",
       "docs": "https://magicui.design/docs/installation",
       "notice": "Registry component cho project, không phải skill global. Cần project React/Tailwind và thiết lập shadcn phù hợp.",
@@ -116,9 +136,11 @@
     {
       "id": "figma-context-mcp",
       "kind": "mcp",
-      "install_mode": "guide",
+      "install_mode": "guide-skill",
       "agents": [
-        "codex"
+        "codex",
+        "claude",
+        "gemini"
       ],
       "repository": "https://github.com/GLips/Figma-Context-MCP",
       "docs": "https://www.framelink.ai/docs/quickstart",
@@ -133,7 +155,9 @@
       "kind": "skill",
       "install_mode": "snapshot",
       "agents": [
-        "codex"
+        "codex",
+        "claude",
+        "gemini"
       ],
       "repository": "https://github.com/remotion-dev/skills",
       "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -142,7 +166,7 @@
       "license": "not-specified-in-snapshot",
       "docs": "https://www.remotion.dev/docs/agents/skills",
       "description": "Giúp agent tạo video bằng React với Remotion, từ bố cục và chuyển động tới render; cài skill tổng hợp cùng tài liệu tham chiếu, chưa cài công cụ render.",
-      "notice": "Copy skill remotion-best-practices cùng các reference đi kèm vào .agents/skills/remotion; không tạo project hoặc cài npm. Render cần project Remotion, Node, browser và tài nguyên phù hợp. FPS là cấu hình video; tốc độ render phụ thuộc máy. Repo skill không kèm LICENSE tại snapshot này; điều khoản Remotion runtime xem tài liệu upstream.",
+      "notice": "Copy skill remotion-best-practices cùng các reference đi kèm vào thư mục skill của agent đã chọn; không tạo project hoặc cài npm. Render cần project Remotion, Node, browser và tài nguyên phù hợp. FPS là cấu hình video; tốc độ render phụ thuộc máy. Repo skill không kèm LICENSE tại snapshot này; điều khoản Remotion runtime xem tài liệu upstream.",
       "guide": "Để tạo project video mới trong thư mục cha phù hợp, review rồi chạy thủ công:\n  npx create-video@latest\nTrong project Remotion đã có CLI:\n  npx remotion studio\n  npx remotion compositions\nChọn composition và output để render theo tài liệu: https://www.remotion.dev/docs/render\nCagent chỉ cài skill, không tự chạy các lệnh này.",
       "verified_on": "2026-12-10",
       "group": "Motion & FX"
@@ -150,8 +174,12 @@
     {
       "id": "manim",
       "kind": "python-library",
-      "install_mode": "guide",
-      "agents": [],
+      "install_mode": "guide-skill",
+      "agents": [
+        "codex",
+        "claude",
+        "gemini"
+      ],
       "repository": "https://github.com/ManimCommunity/manim",
       "docs": "https://docs.manim.community/en/stable/installation/uv.html",
       "description": "Thư viện Python tạo video giải thích bằng hình học, công thức, sơ đồ và đồ thị chuyển động; hướng dẫn cài Manim Community trong môi trường project.",
@@ -163,8 +191,12 @@
     {
       "id": "motion",
       "kind": "js-library",
-      "install_mode": "guide",
-      "agents": [],
+      "install_mode": "guide-skill",
+      "agents": [
+        "codex",
+        "claude",
+        "gemini"
+      ],
       "repository": "https://github.com/motiondivision/motion",
       "docs": "https://motion.dev/docs/react-installation",
       "description": "Thư viện animation cho web với spring, layout và tương tác kéo/chạm; hướng dẫn cài package motion vào project, dùng React qua motion/react.",
@@ -178,7 +210,9 @@
       "kind": "skill",
       "install_mode": "snapshot",
       "agents": [
-        "codex"
+        "codex",
+        "claude",
+        "gemini"
       ],
       "repository": "https://github.com/greensock/gsap-skills",
       "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
@@ -187,7 +221,7 @@
       "license": "MIT",
       "docs": "https://github.com/greensock/gsap-skills#readme",
       "description": "Giúp agent viết animation bằng GSAP: tween, easing, stagger và responsive; cài skill GSAP Core chính thức, thư viện runtime cài riêng.",
-      "notice": "Chỉ copy gsap-core vào .agents/skills/gsap; chưa cài các skill timeline, ScrollTrigger, plugins, React và chưa cài package gsap. Muốn bộ skill đầy đủ, xem README upstream; không báo đã cài toàn bộ bộ skill.",
+      "notice": "Chỉ copy gsap-core vào thư mục skill của agent đã chọn; chưa cài các skill timeline, ScrollTrigger, plugins, React và chưa cài package gsap. Muốn bộ skill đầy đủ, xem README upstream; không báo đã cài toàn bộ bộ skill.",
       "guide": "Thư viện dùng trong project, review rồi chạy thủ công:\n  npm install gsap\nVới React, có thể cần:\n  npm install @gsap/react\nCác skill chuyên sâu khác xem README upstream; runtime docs: https://gsap.com/docs/v3/\nCagent không chạy npm hoặc tự chọn framework.",
       "verified_on": "2026-12-10",
       "group": "Motion & FX"
@@ -195,8 +229,12 @@
     {
       "id": "excalidraw",
       "kind": "canvas-app",
-      "install_mode": "guide",
-      "agents": [],
+      "install_mode": "guide-skill",
+      "agents": [
+        "codex",
+        "claude",
+        "gemini"
+      ],
       "repository": "https://github.com/excalidraw/excalidraw",
       "docs": "https://docs.excalidraw.com/docs/@excalidraw/excalidraw/installation",
       "description": "Bảng vẽ sơ đồ và wireframe phong cách nét tay; có thể dùng web app hoặc nhúng component Excalidraw vào ứng dụng React.",
@@ -208,8 +246,12 @@
     {
       "id": "three-js",
       "kind": "js-library",
-      "install_mode": "guide",
-      "agents": [],
+      "install_mode": "guide-skill",
+      "agents": [
+        "codex",
+        "claude",
+        "gemini"
+      ],
       "repository": "https://github.com/mrdoob/three.js",
       "docs": "https://threejs.org/manual/en/installation.html",
       "description": "Thư viện JavaScript dựng cảnh 3D tương tác trong trình duyệt với camera, ánh sáng, vật liệu và shader; hướng dẫn cài package three vào project web.",
@@ -221,9 +263,11 @@
     {
       "id": "blender-mcp",
       "kind": "mcp",
-      "install_mode": "guide",
+      "install_mode": "guide-skill",
       "agents": [
-        "codex"
+        "codex",
+        "claude",
+        "gemini"
       ],
       "repository": "https://github.com/ahujasid/mcp-for-blender",
       "docs": "https://github.com/ahujasid/mcp-for-blender#readme",
@@ -236,8 +280,12 @@
     {
       "id": "rembg",
       "kind": "python-tool",
-      "install_mode": "guide",
-      "agents": [],
+      "install_mode": "guide-skill",
+      "agents": [
+        "codex",
+        "claude",
+        "gemini"
+      ],
       "repository": "https://github.com/danielgatis/rembg",
       "docs": "https://github.com/danielgatis/rembg#installation",
       "description": "Công cụ Python tách nền ảnh sản phẩm hoặc nhân vật bằng model segmentation; hướng dẫn cài thư viện và CLI rembg với backend CPU.",
