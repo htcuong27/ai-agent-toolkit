@@ -178,7 +178,9 @@ def main():
             break
         if path.is_symlink():
             raise ValueError('Từ chối đích symlink: ' + str(path))
+    print('------------------------------------------------------------------------------------')
     print(f"{a.action}: {dest}\nAgent: {a.agent}\nNguồn tham chiếu: {spec['repository']}")
+    print('------------------------------------------------------------------------------------')
     if spec['install_mode'] == 'snapshot':
         print(f"Skill upstream — commit: {spec['commit']}\nSHA256: {spec['archive_sha256']}")
     else:
@@ -235,7 +237,9 @@ def main():
             except (OSError, ValueError):
                 dest.rename(stage)
                 raise
+    print('------------------------------------------------------------------------------------')
     print('Đã cài skill. Không có script upstream hoặc dependency installer nào được chạy.')
+    print('------------------------------------------------------------------------------------')
 
 
 if __name__ == '__main__':

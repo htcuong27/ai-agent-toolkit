@@ -51,4 +51,5 @@ with tempfile.TemporaryDirectory() as tmp:
     dest.symlink_to(home, target_is_directory=True)
     run(success=False)
     assert not list(home.iterdir())
+    print('------------------------------------------------------------------------------------')
     print('PASS: dry-run, cancellation, pinned download/install, no overwrite, uninstall dry-run, modified/unowned protection, clean uninstall, symlink refusal; real home untouched.')

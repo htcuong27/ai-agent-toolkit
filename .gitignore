@@ -4,3 +4,5 @@ __pycache__/
 .env
 .env.*
 !.env.example
+/.agents/skills/ui-ux-pro-max/
+/.agents/skills/impeccable/

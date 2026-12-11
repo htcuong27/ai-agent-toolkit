@@ -156,4 +156,5 @@ with tempfile.TemporaryDirectory() as tmp:
     assert installer.install_status(project, 'motion', 'gemini') == 'xung đột tại .agents'
     assert not installer.destination(project, 'motion', 'gemini').exists()
     assert not list(home.rglob('SKILL.md'))
+print('------------------------------------------------------------------------------------')
 print('PASS: 16 skills × 4 agents × 2 scopes; dry-run/cancel/install/uninstall, variants, status, data protection, digest rejection and Gemini alias protection.')

@@ -21,6 +21,7 @@ def main():
     config_text = config.read_text() if config.exists() else ''
     needs_path = str(dest.parent) not in os.environ.get('PATH', '').split(os.pathsep) and path_line not in config_text
     print(f'Lệnh: {dest} -> {source}')
+    print('------------------------------------------------------------------------------------')
     if needs_path:
         print('Thêm ~/.local/bin vào PATH trong ~/.zshrc (giữ nguyên nội dung cũ).')
     if args.dry_run:
@@ -35,7 +36,9 @@ def main():
     if needs_path:
         with config.open('a') as handle:
             handle.write('\n# ai-agent-toolkit command\n' + path_line + '\n')
+    print('------------------------------------------------------------------------------------')
     print('Đã đăng ký cagent. Mở Terminal mới hoặc chạy: export PATH="$HOME/.local/bin:$PATH"')
+    print('------------------------------------------------------------------------------------')
     print('Giữ nguyên thư mục clone; cagent trỏ vào thư mục này.')
 
 

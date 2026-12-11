@@ -48,4 +48,5 @@ with tempfile.TemporaryDirectory() as tmp:
     link.write_text('another command')
     setup(answer='INSTALL\n', success=False)
     assert link.read_text() == 'another command'
+print('------------------------------------------------------------------------------------')
 print('PASS: setup dry-run/cancel/install/reinstall, PATH command, existing config preservation, collision refusal.')
