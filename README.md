@@ -4,13 +4,30 @@ Quản lý **16 skill** cho **Codex, Claude Code, Gemini CLI và Antigravity**, 
 
 **Cài skill là thêm hướng dẫn cho agent. Không đồng nghĩa đã cài thư viện npm/Python, ứng dụng Blender, model rembg hoặc đã kết nối MCP.** Các bước runtime vẫn nằm trong `cagent info <id>` và skill đã cài.
 
-## Clone và đăng ký cagent
+## Cài cagent bằng npm
 
-Repo private: cần đăng nhập GitHub với tài khoản có quyền truy cập. Cần macOS, Bash và Python 3.9+; không cần dependency Python ngoài.
+Trên macOS, cần npm và Python 3.9+. Cài bản phát hành từ npm registry:
 
 ```bash
-git clone https://github.com/htcuong27/ai-agent-toolkit.git ~/Developer/ai-agent-toolkit
-cd ~/Developer/ai-agent-toolkit
+npm install -g @htcuong27/cagent
+cagent list
+```
+
+```bash
+npm install -g @htcuong27/cagent@latest  # Cập nhật
+npm list -g @htcuong27/cagent            # Xem phiên bản
+npm uninstall -g @htcuong27/cagent       # Gỡ CLI
+```
+
+Để cài hoặc cập nhật theo nhánh `main` trên GitHub, chạy `npm install -g 'git+https://github.com/htcuong27/ai-agent-toolkit.git#main'`. npm tự lấy mã nguồn và cài gói vào thư mục global.
+
+## Đăng ký từ clone bằng install.sh
+
+Cần macOS, Bash và Python 3.9+.
+
+```bash
+git clone https://github.com/htcuong27/ai-agent-toolkit.git ~/Projects/Personal/ai-agent-toolkit
+cd ~/Projects/Personal/ai-agent-toolkit
 ./install.sh
 ```
 

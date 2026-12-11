@@ -1,0 +1,20 @@
+{
+  "name": "@htcuong27/cagent",
+  "version": "0.1.0",
+  "description": "CLI quản lý skill cho Codex, Claude Code, Gemini CLI và Antigravity",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/htcuong27/ai-agent-toolkit.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "bin": {
+    "cagent": "./cagent"
+  },
+  "files": [
+    "catalog/skills.json",
+    "scripts/skill.py"
+  ]
+}
